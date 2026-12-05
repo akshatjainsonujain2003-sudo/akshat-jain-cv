@@ -38,16 +38,20 @@
     vp.style.setProperty('--ar', w + '/' + hgt);
     if (f) { f.style.width = w + 'px'; f.style.height = hgt + 'px'; }
     vp.style.setProperty('--s', vp.clientWidth / w);
+    const p = $('.pan', vp);
+    if (p) { const d = Math.max(p.clientHeight - vp.clientHeight, 0); p.style.setProperty('--dist', d + 'px'); }
   };
   vps.forEach(fit);
+  $$('.pan').forEach(p => p.addEventListener('load', () => fit(p.closest('.viewport'))));
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => fit(e.target))); vps.forEach(v => ro.observe(v)); }
-  const loadFrame = f => { if (!f.dataset.src || f.src) return; f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = f.dataset.src; };
+  const loadFrame = f => { if (!f || !f.dataset.src || f.src) return; f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = f.dataset.src; };
   const frameIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { loadFrame($('iframe', en.target)); frameIO.unobserve(en.target); } }), { rootMargin: '300px 600px' });
   vps.forEach(v => frameIO.observe(v));
-  /* Keepsake tabs: switch Business / Gifts in both devices */
+  /* Keepsake tabs: swap Business / Gifts screenshots */
   $$('.ks-tabs button').forEach(b => b.addEventListener('click', () => {
     $$('.ks-tabs button').forEach(x => x.classList.toggle('on', x === b));
-    $$('.ks-frame').forEach(f => { f.classList.remove('ready'); f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = b.dataset.url; });
+    const key = b.dataset.url.includes('/gifts') ? 'gifts' : 'biz';
+    $$('.pan').forEach(p => { p.classList.add('swap'); setTimeout(() => { p.src = p.dataset[key]; p.classList.remove('swap'); }, 300); });
     const u = $('#ksUrl'); if (u) u.textContent = b.dataset.label;
     const o = $('.ks-open'); if (o) o.href = b.dataset.url;
   }));
