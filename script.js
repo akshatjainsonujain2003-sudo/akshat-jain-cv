@@ -4,59 +4,59 @@
   const $ = (s, c=document) => c.querySelector(s);
   const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 
-  /* Smooth scroll */
+  /* Smooth scroll (desktop only — native momentum is better on phones) */
   let lenis = null;
-  if (window.Lenis && !reduce) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  if (window.Lenis && !reduce && matchMedia('(hover:hover) and (min-width:1000px)').matches) {
+    lenis = new Lenis({ duration: 1.1 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     lenis.stop();
   }
 
-  /* Split headlines into masked words (keeps <em> styling) */
-  $$('.split').forEach(el => {
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
-            const w = document.createElement('span'); w.className = 'w';
-            const s = document.createElement('span'); s.textContent = part;
-            w.appendChild(s); frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(el);
-    $$('.w > span', el).forEach((s, i) => s.style.transitionDelay = (i * 60) + 'ms');
-  });
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
 
-  /* Preloader: counter + rotating greeting (inspired by cinematic portfolio intros) */
+  /* Count-ups */
+  const countUp = el => {
+    const end = +el.dataset.count; if (!end || reduce) return;
+    const t0 = performance.now(), dur = 1100;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  };
+
+  /* Short loader: counter + rotating greeting */
   const loader = $('.loader'), countEl = $('#count'), hello = $('#hello');
-  const greetings = ['Hello', 'नमस्ते', 'Welcome', 'Hello'];
+  const greetings = ['Hello', 'नमस्ते', 'Welcome'];
   let started = false;
   const start = () => {
     if (started) return; started = true;
     loader.classList.add('done');
     body.classList.remove('loading');
     if (lenis) lenis.start();
-    setTimeout(() => { $$('.hero .reveal, .hero .split').forEach(el => el.classList.add('in')); }, 350);
-    setTimeout(() => loader.remove(), 1200);
+    setTimeout(() => {
+      $$('.hero .reveal').forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 110));
+      $$('.stats b').forEach(countUp);
+    }, 300);
+    setTimeout(() => loader.remove(), 1100);
   };
-  if (reduce) { countEl.textContent = '100'; start(); }
+  if (reduce) { start(); }
   else {
-    const t0 = performance.now(), dur = 2200;
+    const t0 = performance.now(), dur = 1300;
     const tick = t => {
-      const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 2.2);
-      const n = Math.round(e * 100);
-      countEl.textContent = n;
+      const p = Math.min((t - t0) / dur, 1);
+      countEl.textContent = Math.round((1 - Math.pow(1 - p, 2)) * 100);
       hello.textContent = greetings[Math.min(Math.floor(p * greetings.length), greetings.length - 1)];
-      if (p < 1) requestAnimationFrame(tick); else setTimeout(start, 250);
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(start, 150);
     };
     requestAnimationFrame(tick);
-    setTimeout(start, 5000); // safety
+    setTimeout(start, 3500); // safety
   }
 
   /* Menu */
@@ -71,61 +71,30 @@
   $$('a', menu).forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); setMenu(false);
     const t = $(a.getAttribute('href'));
-    setTimeout(() => lenis ? lenis.scrollTo(t, { offset: 0 }) : t.scrollIntoView({ behavior: 'smooth' }), 400);
+    setTimeout(() => lenis ? lenis.scrollTo(t, { offset: 0 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 350);
   }));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  /* Reveal on scroll (hero items are triggered after the loader) */
-  const io = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal, .split').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
-
-  if (reduce) return;
-
-  /* Scroll progress bar + hero orb parallax */
-  const bar = $('.progress i'), orb = $('.orb');
-  /* Staircase image reveal driven by scroll (stepped clip-path) */
-  const panel = $('#ksPanel'), stage = $('#stage');
-  const STEPS = 6;
+  /* Scroll progress */
+  const bar = $('.progress i');
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (scrollY / h) + ')';
-    if (orb) orb.style.translate = '0 ' + (scrollY * -0.1) + 'px';
-    if (panel) {
-      const r = panel.getBoundingClientRect();
-      const p = Math.min(Math.max((innerHeight * .9 - r.top) / (innerHeight * .6), 0), 1);
-      panel.style.transform = 'scale(' + (0.94 + p * 0.06) + ')';
-    }
-    if (stage && innerWidth > 900) {
-      const r = stage.getBoundingClientRect(), off = r.top + r.height / 2 - innerHeight / 2;
-      $$('[data-speed]', stage).forEach(el => el.style.marginTop = (off * el.dataset.speed * -1) + 'px');
-    }
+    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* Cursor glow */
+  if (reduce || !matchMedia('(hover:hover)').matches) return;
+
+  /* Desktop only: cursor glow + magnetic buttons */
   const cur = $('.cursor');
   let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
   addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
   (function loop(){ cx += (tx - cx) * .08; cy += (ty - cy) * .08; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
-
-  /* Magnetic buttons */
   $$('.magnetic').forEach(el => {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
     });
     el.addEventListener('pointerleave', () => el.style.transform = '');
-  });
-
-  /* Card tilt */
-  if (matchMedia('(hover:hover)').matches) $$('.tilt').forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transition = 'transform .1s';
-      el.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transition = 'transform .6s'; el.style.transform = ''; });
   });
 })();
