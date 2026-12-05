@@ -56,7 +56,7 @@
     const o = $('.ks-open'); if (o) o.href = b.dataset.url;
   }));
 
-  const loader = $('.loader'), countEl = $('#count'), barI = $('.loader-bar i');
+  const loader = $('.loader'), gs = $$('.loader .g'), barI = $('.loader-bar i');
 
   /* ---------- No-GSAP / reduced-motion fallback ---------- */
   if (!hasGsap || reduce) {
@@ -98,10 +98,15 @@
       .add(() => $$('.stats b').forEach(countUp), '-=.5')
       .add(() => loader.remove());
   };
-  const c = { v: 0 };
-  gsap.to(c, { v: 100, duration: 1.4, ease: 'power2.inOut',
-    onUpdate: () => { countEl.textContent = Math.round(c.v); barI.style.transform = 'scaleX(' + c.v / 100 + ')'; },
-    onComplete: intro });
+  gsap.set(gs, { opacity: 0, yPercent: 40 });
+  const lt = gsap.timeline({ onComplete: intro });
+  lt.to(barI, { scaleX: 1, duration: 2.1, ease: 'none' }, 0);
+  gs.forEach((g, i) => {
+    const last = i === gs.length - 1, t = i * .65;
+    lt.to(g, { opacity: 1, yPercent: 0, duration: .3, ease: 'power3.out' }, t);
+    if (!last) lt.to(g, { opacity: 0, yPercent: -40, duration: .22, ease: 'power2.in' }, t + .45);
+  });
+  lt.to({}, { duration: .35 });
 
   /* ---------- Scroll progress ---------- */
   gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });

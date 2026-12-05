@@ -34,7 +34,10 @@ html.lenis,html.lenis body{height:auto}
 /* ===== Loader ===== */
 .loader{position:fixed;inset:0;z-index:100;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:26px var(--pad)}
 .loader-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
-.loader #count{font-weight:800;font-size:clamp(5rem,32vw,16rem);line-height:.8;letter-spacing:-.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader .greet{position:relative;flex:1;display:flex;align-items:center}
+.loader .g{position:absolute;left:0;right:0;font-weight:800;font-size:clamp(3.2rem,15vw,9rem);line-height:1;letter-spacing:-.04em;word-spacing:.08em;color:var(--white);opacity:0}
+.loader .g em{font-style:normal;background:linear-gradient(100deg,var(--sand),var(--orange2) 50%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.loader-sub{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
 .loader-bar{height:3px;background:var(--g3);margin-top:22px}
 .loader-bar i{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
 
