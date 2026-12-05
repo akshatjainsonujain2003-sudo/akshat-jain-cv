@@ -86,30 +86,20 @@
   /* Scroll progress bar + hero orb parallax */
   const bar = $('.progress i'), orb = $('.orb');
   /* Staircase image reveal driven by scroll (stepped clip-path) */
-  const stairs = $('#stairs'), simg = stairs && $('img', stairs);
+  const panel = $('#ksPanel'), stage = $('#stage');
   const STEPS = 6;
-  const stairClip = p => {
-    const ys = [];
-    for (let i = 0; i < STEPS; i++) {
-      const local = Math.min(Math.max(p * (1 + STEPS * .14) - i * .14, 0), 1);
-      ys.push(Math.round(local * 100));
-    }
-    const pts = ['0 0', '100% 0'];
-    for (let i = STEPS - 1; i >= 0; i--) {
-      const x1 = ((i + 1) * 100 / STEPS).toFixed(2) + '%', x0 = (i * 100 / STEPS).toFixed(2) + '%';
-      pts.push(x1 + ' ' + ys[i] + '%', x0 + ' ' + ys[i] + '%');
-    }
-    return 'polygon(' + pts.join(',') + ')';
-  };
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (scrollY / h) + ')';
     if (orb) orb.style.translate = '0 ' + (scrollY * -0.1) + 'px';
-    if (stairs) {
-      const r = stairs.getBoundingClientRect();
-      const p = Math.min(Math.max((innerHeight * .95 - r.top) / (innerHeight * .75), 0), 1);
-      stairs.style.clipPath = stairClip(p);
-      simg.style.transform = 'scale(' + (1.1 - p * .1) + ')';
+    if (panel) {
+      const r = panel.getBoundingClientRect();
+      const p = Math.min(Math.max((innerHeight * .9 - r.top) / (innerHeight * .6), 0), 1);
+      panel.style.transform = 'scale(' + (0.94 + p * 0.06) + ')';
+    }
+    if (stage && innerWidth > 900) {
+      const r = stage.getBoundingClientRect(), off = r.top + r.height / 2 - innerHeight / 2;
+      $$('[data-speed]', stage).forEach(el => el.style.marginTop = (off * el.dataset.speed * -1) + 'px');
     }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

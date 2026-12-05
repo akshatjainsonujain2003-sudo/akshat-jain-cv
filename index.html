@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#08071a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Mr+Dafoe&family=Mukta:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="loading">
@@ -98,8 +98,8 @@
       <div class="job-body">
         <h3>GetKeepsake <em>· Business &amp; Gifts</em></h3>
         <ul>
-          <li>Building a keepsake brand end to end: product, website, cards and customer experience.</li>
-          <li>Run both a business offering and a gifting offering under one brand.</li>
+          <li>Built GetKeepsake for Business: a QR menu, loyalty stamp card and shop page with WhatsApp orders and UPI for local businesses.</li>
+          <li>Also run GetKeepsake Gifts: personalised digital keepsakes opened from a QR card.</li>
           <li>Use AI tools across design, copy and research to ship quickly.</li>
         </ul>
       </div>
@@ -129,19 +129,89 @@
   </ol>
 </section>
 
-<!-- KEEPSAKE SHOWCASE -->
-<section class="keepsake section" id="keepsake">
-  <header class="sec-head"><p class="eyebrow reveal">The brand I built</p><h2 class="split">Get<em>Keepsake</em></h2>
-    <p class="lede reveal">Turn memories, love stories and special moments into a personalised digital experience. Designed, built and marketed by me.</p></header>
-  <figure class="stairs" id="stairs">
-    <img src="assets/keepsake-showcase.webp" alt="GetKeepsake website shown on desktop and mobile" loading="lazy">
-  </figure>
-  <div class="keep-grid">
-    <a class="keep-card reveal" href="https://getkeepsake.in" target="_blank" rel="noopener">
-      <small>For business</small><h3>GetKeepsake <em>for Business</em></h3><p>Branded digital cards and QR experiences for brands and their customers.</p><span>getkeepsake.in <i>↗</i></span>
+<!-- KEEPSAKE SHOWCASE (coded) -->
+<section class="keepsake" id="keepsake">
+  <div class="ks-panel" id="ksPanel">
+    <div class="ks-ghost" aria-hidden="true">SCAN</div>
+    <span class="ks-spark s1" aria-hidden="true">✦</span><span class="ks-spark s2" aria-hidden="true">✦</span>
+
+    <div class="ks-top">
+      <p class="mono reveal">[ The brand I built · For business ]</p>
+      <h2 class="ks-title reveal">I built a brand that puts a business <span class="script">one scan away.</span></h2>
+      <p class="ks-lede reveal">GetKeepsake gives cafés, salons, gyms, clinics and shops a menu page, loyalty stamp card and WhatsApp ordering behind a single QR — ready in minutes. I designed it, built it and market it.</p>
+      <div class="ks-cta reveal">
+        <a class="btn lime magnetic" href="https://getkeepsake.in" target="_blank" rel="noopener">Visit GetKeepsake for Business <i>↗</i></a>
+        <a class="btn outline magnetic" href="https://getkeepsake.in/gifts" target="_blank" rel="noopener">GetKeepsake Gifts <i>↗</i></a>
+      </div>
+    </div>
+
+    <ul class="ks-facts reveal" aria-label="GetKeepsake highlights">
+      <li><b>₹1,000</b><span>one-time</span></li>
+      <li><b>5 min</b><span>to go live</span></li>
+      <li><b>0%</b><span>commission</span></li>
+      <li><b>1 QR</b><span>menu · UPI · WhatsApp</span></li>
+    </ul>
+
+    <div class="stage" id="stage" aria-label="GetKeepsake product preview (illustration)">
+      <!-- tablet: QR scan board -->
+      <div class="tablet float-a" data-speed="-0.04">
+        <div class="board">
+          <div class="board-top"><span class="bk-logo">▣ GetKeepsake <small>FOR BUSINESS</small></span><span class="bk-in">NAMASTE</span></div>
+          <div class="board-scan" aria-hidden="true">SCAN</div>
+          <p class="board-hi">नमस्ते</p>
+          <div class="board-line"></div>
+          <div class="qr-card">
+            <img src="assets/keepsake-qr.svg" alt="QR code linking to getkeepsake.in" width="140" height="140">
+            <span class="qr-label">SCAN ME</span>
+          </div>
+          <div class="board-tabs"><span>Menu</span><span>Offers</span><span>Pay</span><span>Reviews</span></div>
+        </div>
+      </div>
+
+      <!-- phone: shop page -->
+      <div class="phone float-b" data-speed="0.05">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="p-banner">Flat 20% off on combos today</div>
+          <div class="p-head"><b>Brew &amp; Co.</b><span><i></i></span></div>
+          <div class="p-cover"><span class="p-open"><i></i>Open now · till 9 pm</span><button class="p-order" tabindex="-1">ORDER NOW</button></div>
+          <div class="p-title">Today's menu</div>
+          <ul class="p-list">
+            <li><span>Cappuccino</span><b>₹140</b></li>
+            <li><span>Cold coffee</span><b>₹160</b></li>
+            <li><span>Veg sandwich</span><b>₹120</b></li>
+          </ul>
+          <div class="p-stamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        </div>
+      </div>
+
+      <!-- floating notifications -->
+      <div class="note n1 float-b"><span class="n-ic star">★</span><div><b>Stamp 4 of 5</b><small>1 more for a free coffee</small></div></div>
+      <div class="note n2 float-a"><span class="n-ic bag">₹</span><div><b>New order · ₹420</b><small>Paid via UPI</small></div></div>
+      <div class="scan-pill">SCAN</div>
+    </div>
+    <p class="ks-disclaimer">Illustration of the product experience. Sample café data.</p>
+  </div>
+
+  <div class="ks-strip" aria-label="Businesses served">
+    <div class="ks-track">
+      <span>Café</span><span>Salon</span><span>Gym</span><span>Clinic</span><span>Bakery</span><span>Boutique</span><span>Cloud Kitchen</span><span>Juice Bar</span><span>Food Truck</span><span>Tea Stall</span>
+      <span>Café</span><span>Salon</span><span>Gym</span><span>Clinic</span><span>Bakery</span><span>Boutique</span><span>Cloud Kitchen</span><span>Juice Bar</span><span>Food Truck</span><span>Tea Stall</span>
+    </div>
+  </div>
+
+  <div class="ks-grid">
+    <a class="ks-card biz reveal" href="https://getkeepsake.in" target="_blank" rel="noopener">
+      <small class="mono">[ For business ]</small>
+      <h3>Menu, loyalty &amp; orders — <span class="script">one QR.</span></h3>
+      <p>Page and QR menu, loyalty stamp card, printed QR board, WhatsApp orders, bookings and UPI, with an owner dashboard.</p>
+      <span class="ks-link">getkeepsake.in <i>↗</i></span>
     </a>
-    <a class="keep-card reveal" href="https://getkeepsake.in/gifts" target="_blank" rel="noopener">
-      <small>For gifts</small><h3>GetKeepsake <em>Gifts</em></h3><p>Ready-to-use gifting experiences that hold a message, a song, a memory.</p><span>getkeepsake.in/gifts <i>↗</i></span>
+    <a class="ks-card gift reveal" href="https://getkeepsake.in/gifts" target="_blank" rel="noopener">
+      <small class="mono">[ For gifts ]</small>
+      <h3>Create your <span class="script">digital keepsake.</span></h3>
+      <p>Turn memories, love stories and special moments into a beautiful personalised digital experience, with cards that open it from a QR.</p>
+      <span class="ks-link">getkeepsake.in/gifts <i>↗</i></span>
     </a>
   </div>
 </section>
