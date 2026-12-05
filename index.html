@@ -7,20 +7,19 @@
 <meta name="description" content="Akshat Jain — digital marketing, e-commerce and real estate sales. Instagram marketing for local brands, Meesho and Amazon selling, project websites, AI-powered workflows, and founder of GetKeepsake. Open to full-time roles.">
 <meta property="og:title" content="Akshat Jain — Marketing that sells. Open to work.">
 <meta property="og:description" content="Digital marketing, e-commerce, real estate and AI workflows. Founder of GetKeepsake.">
-<meta name="theme-color" content="#0B0B14">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="loading">
 
 <div class="loader" aria-hidden="true">
-  <span id="hello">Hello</span>
+  <div class="loader-top"><span>Akshat Jain</span><span>Portfolio 2026</span></div>
   <b id="count">0</b>
+  <div class="loader-bar"><i></i></div>
 </div>
 <div class="progress" aria-hidden="true"><i></i></div>
-<div class="cursor" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="Akshat Jain — home">AJ<i></i></a>
@@ -30,209 +29,206 @@
   </div>
 </header>
 
+<!-- Lap tracker (desktop) -->
+<aside class="lap" aria-hidden="true">
+  <a href="#top" data-s="top"><i></i><span>Start</span></a>
+  <a href="#experience" data-s="experience"><i></i><span>Experience</span></a>
+  <a href="#value" data-s="value"><i></i><span>Skills</span></a>
+  <a href="#work" data-s="work"><i></i><span>Websites</span></a>
+  <a href="#keepsake" data-s="keepsake"><i></i><span>Keepsake</span></a>
+  <a href="#toolkit" data-s="toolkit"><i></i><span>Learning</span></a>
+  <a href="#contact" data-s="contact"><i></i><span>Finish</span></a>
+</aside>
+
 <nav class="menu" aria-hidden="true">
-  <a href="#top"><small>01</small>Home</a>
+  <a href="#top"><small>00</small>Home</a>
+  <a href="#experience"><small>01</small>Experience</a>
   <a href="#value"><small>02</small>What I bring</a>
-  <a href="#experience"><small>03</small>Experience</a>
-  <a href="#work"><small>04</small>Websites I built</a>
-  <a href="#keepsake"><small>05</small>GetKeepsake</a>
-  <a href="#toolkit"><small>06</small>Toolkit</a>
-  <a href="#contact"><small>07</small>Hire me</a>
+  <a href="#work"><small>03</small>Websites I built</a>
+  <a href="#keepsake"><small>04</small>GetKeepsake</a>
+  <a href="#toolkit"><small>05</small>Learning</a>
+  <a href="#contact"><small>06</small>Hire me</a>
 </nav>
 
 <main id="top">
 
 <!-- HERO -->
-<section class="hero dark">
+<section class="hero" data-sec="top">
+  <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><span class="grain"></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="chip reveal"><i></i>Open to full-time roles</p>
-      <h1 class="reveal">Marketing that <em>sells.</em><br>Brands that <em>stick.</em></h1>
-      <p class="hero-sub reveal">I'm Akshat — digital marketing, e-commerce and real estate sales. I run Instagram for local businesses, sell on Meesho and Amazon, build websites for projects, and founded <a href="https://getkeepsake.in" target="_blank" rel="noopener">GetKeepsake</a>.</p>
-      <div class="cta reveal">
-        <a class="btn lime magnetic" href="mailto:akshatjainsonujain2003@gmail.com?subject=Hiring%20%E2%80%94%20Akshat%20Jain">Hire me <i>→</i></a>
+      <p class="chip" data-in><i></i>Open to full-time roles</p>
+      <h1>
+        <span class="ln"><span>Marketing</span></span>
+        <span class="ln"><span>that <em>sells.</em></span></span>
+        <span class="ln"><span>Brands</span></span>
+        <span class="ln"><span>that <em>stick.</em></span></span>
+      </h1>
+      <p class="hero-sub" data-in>I'm Akshat — digital marketing, e-commerce and real estate sales. I run Instagram for local businesses, sell on Meesho and Amazon, build websites for projects, and founded <a href="https://getkeepsake.in" target="_blank" rel="noopener">GetKeepsake</a>.</p>
+      <div class="cta" data-in>
+        <a class="btn orange magnetic" href="mailto:akshatjainsonujain2003@gmail.com?subject=Hiring%20%E2%80%94%20Akshat%20Jain">Hire me <i>→</i></a>
         <a class="btn outline magnetic" href="assets/Akshat-Jain-CV.pdf" download>Download CV <i>↓</i></a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true"><img src="assets/aj-monogram.webp" alt=""></div>
   </div>
-  <ul class="wrap stats reveal" aria-label="At a glance">
-    <li><b data-count="5">5</b><span>months in real estate</span></li>
-    <li><b data-count="5">5</b><span>websites built</span></li>
-    <li><b data-count="2">2</b><span>marketplaces sold on</span></li>
-    <li><b data-count="1">1</b><span>brand founded</span></li>
+  <ul class="wrap stats" aria-label="At a glance">
+    <li data-in><b data-count="5">5</b><span>months in real estate</span></li>
+    <li data-in><b data-count="5">5</b><span>websites built</span></li>
+    <li data-in><b data-count="2">2</b><span>marketplaces sold on</span></li>
+    <li data-in><b data-count="1">1</b><span>brand founded</span></li>
   </ul>
+  <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 
-<section class="marquee" aria-label="Skills">
-  <div class="track">
-    <span>Digital Marketing</span><span>Instagram</span><span>E-commerce</span><span>Real Estate</span><span>Client Meetings</span><span>Website Building</span><span>AI Tools</span><span>Content Creation</span>
-    <span>Digital Marketing</span><span>Instagram</span><span>E-commerce</span><span>Real Estate</span><span>Client Meetings</span><span>Website Building</span><span>AI Tools</span><span>Content Creation</span>
-  </div>
+<!-- GIANT MARQUEE -->
+<section class="giant" aria-hidden="true">
+  <div class="giant-row r1"><span>Digital Marketing — E-commerce — Real Estate — AI Workflows — </span><span>Digital Marketing — E-commerce — Real Estate — AI Workflows — </span></div>
+  <div class="giant-row r2 outline"><span>Open to work — Open to work — Open to work — Open to work — </span><span>Open to work — Open to work — Open to work — Open to work — </span></div>
 </section>
 
-<!-- WHAT I BRING -->
-<section class="section light" id="value">
+<!-- EXPERIENCE (moved up: first thing after the hero) -->
+<section class="section experience" id="experience" data-sec="experience">
   <div class="wrap">
-    <p class="eyebrow reveal">[ What I bring ]</p>
-    <h2 class="reveal">Five things I do <em>well.</em></h2>
-    <div class="cards">
-      <article class="card reveal"><span class="num">01</span><h3>Social media &amp; content</h3><p>Instagram for local businesses — engaging posts, a consistent brand voice and steady engagement.</p></article>
-      <article class="card reveal"><span class="num">02</span><h3>E-commerce operations</h3><p>Listings, pricing and catalogues on Meesho and Amazon, inventory tracking, on-time dispatch and keyword-led SEO.</p></article>
-      <article class="card reveal"><span class="num">03</span><h3>Real estate &amp; clients</h3><p>Meeting buyers, running site visits and explaining projects clearly — so people feel sure before they decide.</p></article>
-      <article class="card reveal"><span class="num">04</span><h3>Websites that convert</h3><p>Landing pages for projects and restaurants, built to get calls, WhatsApp chats and site-visit bookings.</p></article>
-      <article class="card reveal"><span class="num">05</span><h3>AI-powered workflow</h3><p>ChatGPT, Claude and Gemini for content, research and automation — more done in the same hour.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section dark" id="experience">
-  <div class="wrap">
-    <p class="eyebrow reveal">[ Experience ]</p>
-    <h2 class="reveal">Hands-on, <em>from day one.</em></h2>
-    <ol class="timeline">
-      <li class="job reveal">
-        <div class="job-meta"><span>Now</span><b>Founder</b></div>
-        <div class="job-body">
-          <h3>GetKeepsake <em>· Business &amp; Gifts</em></h3>
-          <ul>
-            <li>Built GetKeepsake for Business: a QR menu, loyalty stamp card and shop page with WhatsApp orders and UPI for local businesses.</li>
-            <li>Also run GetKeepsake Gifts: personalised digital keepsakes opened from a QR card.</li>
-            <li>Use AI tools across design, copy and research to ship quickly.</li>
-          </ul>
-        </div>
+    <header class="sec-head">
+      <p class="eyebrow" data-in>[ Sector 01 · Experience ]</p>
+      <h2 data-in>The <em>lap</em> so far.</h2>
+      <p class="lede" data-in>Four hands-on roles — real estate, e-commerce, freelance marketing and my own brand.</p>
+    </header>
+    <ol class="stack">
+      <li class="job" style="--i:0">
+        <div class="job-top"><span class="no">01</span><span class="pill live">Now</span><span class="pill">5 months · Real estate</span></div>
+        <h3>Real Estate <em>Consultant</em><small>Jaipur</small></h3>
+        <ul>
+          <li>Met prospective buyers, understood their budget and needs, and explained plots, pricing and payment options.</li>
+          <li>Took clients on site visits and answered questions on the ground.</li>
+          <li>Built project websites with a plot cost calculator, WhatsApp chat and site-visit booking to bring in enquiries.</li>
+        </ul>
+        <a class="job-link" href="#work">See the websites <i>→</i></a>
       </li>
-      <li class="job reveal">
-        <div class="job-meta"><span>5 months</span><b>Real estate</b></div>
-        <div class="job-body">
-          <h3>Real Estate Consultant <em>· Jaipur</em></h3>
-          <ul>
-            <li>Met prospective buyers, understood their budget and needs, and explained plots, pricing and payment options.</li>
-            <li>Took clients on site visits and answered questions on the ground.</li>
-            <li>Built project websites with a plot cost calculator, WhatsApp chat and site-visit booking to bring in enquiries.</li>
-          </ul>
-        </div>
+      <li class="job" style="--i:1">
+        <div class="job-top"><span class="no">02</span><span class="pill live">Now</span><span class="pill">Founder</span></div>
+        <h3>GetKeepsake <em>Business &amp; Gifts</em></h3>
+        <ul>
+          <li>Built GetKeepsake for Business: a QR menu, loyalty stamp card and shop page with WhatsApp orders and UPI for local businesses.</li>
+          <li>Also run GetKeepsake Gifts: personalised digital keepsakes opened from a QR card.</li>
+          <li>Use AI tools across design, copy and research to ship quickly.</li>
+        </ul>
+        <a class="job-link" href="#keepsake">See the product <i>→</i></a>
       </li>
-      <li class="job reveal">
-        <div class="job-meta"><span>E-commerce</span><b>Seller</b></div>
-        <div class="job-body">
-          <h3>Meesho &amp; Amazon</h3>
-          <ul>
-            <li>Listed and managed products — descriptions, pricing and catalogue — to maximise visibility and sales.</li>
-            <li>Monitored orders, tracked inventory and ensured timely dispatch and customer satisfaction.</li>
-            <li>Applied basic SEO and keyword strategy to improve organic ranking.</li>
-          </ul>
-        </div>
+      <li class="job" style="--i:2">
+        <div class="job-top"><span class="no">03</span><span class="pill">E-commerce</span><span class="pill">Seller</span></div>
+        <h3>Meesho <em>&amp; Amazon</em></h3>
+        <ul>
+          <li>Listed and managed products — descriptions, pricing and catalogue — to maximise visibility and sales.</li>
+          <li>Monitored orders, tracked inventory and ensured timely dispatch and customer satisfaction.</li>
+          <li>Applied basic SEO and keyword strategy to improve organic ranking.</li>
+        </ul>
       </li>
-      <li class="job reveal">
-        <div class="job-meta"><span>Freelance</span><b>Marketing</b></div>
-        <div class="job-body">
-          <h3>Instagram for local businesses</h3>
-          <ul>
-            <li>Managed Instagram accounts, creating content and growing engagement with targeted posts and consistent messaging.</li>
-            <li>Used ChatGPT, Claude and Gemini to produce content and streamline research.</li>
-            <li>Engaged customers online and in local markets, driving loyalty and repeat business.</li>
-          </ul>
-        </div>
+      <li class="job" style="--i:3">
+        <div class="job-top"><span class="no">04</span><span class="pill">Freelance</span><span class="pill">Marketing</span></div>
+        <h3>Instagram <em>for local businesses</em></h3>
+        <ul>
+          <li>Managed Instagram accounts, creating content and growing engagement with targeted posts and consistent messaging.</li>
+          <li>Used ChatGPT, Claude and Gemini to produce content and streamline research.</li>
+          <li>Engaged customers online and in local markets, driving loyalty and repeat business.</li>
+        </ul>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- WEBSITES I BUILT -->
-<section class="section light" id="work">
+<!-- WHAT I BRING -->
+<section class="section light" id="value" data-sec="value">
   <div class="wrap">
-    <p class="eyebrow reveal">[ Selected work ]</p>
-    <h2 class="reveal">Websites I've <em>built.</em></h2>
-    <p class="lede reveal">Live sites you can open right now. The first two are real estate projects I worked on; the restaurant sites are concept builds, not the restaurants' official websites.</p>
+    <p class="eyebrow" data-in>[ Sector 02 · Skills ]</p>
+    <h2 data-in>Five things I do <em>well.</em></h2>
+    <ul class="rows">
+      <li class="row" data-in><span class="n">01</span><h3>Social media &amp; content</h3><p>Instagram for local businesses — engaging posts, a consistent brand voice and steady engagement.</p></li>
+      <li class="row" data-in><span class="n">02</span><h3>E-commerce operations</h3><p>Listings, pricing and catalogues on Meesho and Amazon, inventory tracking, on-time dispatch and keyword-led SEO.</p></li>
+      <li class="row" data-in><span class="n">03</span><h3>Real estate &amp; clients</h3><p>Meeting buyers, running site visits and explaining projects clearly — so people feel sure before they decide.</p></li>
+      <li class="row" data-in><span class="n">04</span><h3>Websites that convert</h3><p>Landing pages for projects and restaurants, built to get calls, WhatsApp chats and site-visit bookings.</p></li>
+      <li class="row" data-in><span class="n">05</span><h3>AI-powered workflow</h3><p>ChatGPT, Claude and Gemini for content, research and automation — more done in the same hour.</p></li>
+    </ul>
+  </div>
+</section>
 
-    <h3 class="group reveal">Real estate projects <span>2</span></h3>
-    <div class="sites two">
-      <a class="site reveal" href="https://shyam-vihar.vercel.app/" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>shyam-vihar.vercel.app</span></div>
-          <div class="shot s-shyam"><b>Rajdhara<br>Shyam Vihar</b><small>Boraj, Jaipur</small></div></div>
-        <div class="site-body">
-          <span class="tag live">Live project</span>
-          <h4>Rajdhara Shyam Vihar</h4>
-          <p>Plotted gated township near Boraj Fort, Jaipur. Bilingual Hindi–English page with amenities, location, site photos, a plot cost calculator and site-visit booking.</p>
-          <span class="go">Open site <i>↗</i></span>
-        </div>
-      </a>
-      <a class="site reveal" href="https://shree-krishnam-bagh.edgeone.dev/" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>shree-krishnam-bagh.edgeone.dev</span></div>
-          <div class="shot s-bagh"><b>Shree<br>Krishnam Bagh</b><small>Morsar, Jaipur</small></div></div>
-        <div class="site-body">
-          <span class="tag live">Live project</span>
-          <h4>Shree Krishnam Bagh</h4>
-          <p>Gated residential township at Morsar, Jaipur, also pitched for weekend farmhouses. Overview, price calculator, amenities, location and a free site-visit booking.</p>
-          <span class="go">Open site <i>↗</i></span>
-        </div>
-      </a>
+<!-- WEBSITES I BUILT (horizontal rail) -->
+<section class="work" id="work" data-sec="work">
+  <div class="work-pin">
+    <div class="wrap work-head">
+      <p class="eyebrow" data-in>[ Sector 03 · Selected work ]</p>
+      <h2 data-in>Websites I've <em>built.</em></h2>
+      <p class="lede" data-in>Live sites you can open right now. The two real estate projects are ones I worked on; the restaurant sites are concept builds, <b>not the restaurants' official websites</b>.</p>
     </div>
-
-    <h3 class="group reveal">Restaurant concepts <span>3</span></h3>
-    <div class="sites three">
-      <a class="site reveal" href="https://mohanam-landing.vercel.app/" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>mohanam-landing.vercel.app</span></div>
-          <div class="shot s-mohanam"><b>Mohanam</b><small>South Indian · Mansarovar</small></div></div>
-        <div class="site-body">
-          <span class="tag">Concept · not official</span>
-          <h4>Mohanam</h4>
-          <p>Pure-veg South Indian restaurant landing page — “Bangalore, poured in Jaipur” — with signatures, filter kaapi, ambience, menu and visit info.</p>
-          <span class="go">Open site <i>↗</i></span>
-        </div>
-      </a>
-      <a class="site reveal" href="https://lifafa-v2-standalone.vercel.app/" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lifafa-v2-standalone.vercel.app</span></div>
-          <div class="shot s-lifafa"><b>Lifafa</b><small>Restro &amp; Bar · Mansarovar</small></div></div>
-        <div class="site-body">
-          <span class="tag">Concept · not official</span>
-          <h4>Lifafa Restro &amp; Bar</h4>
-          <p>Retro Bollywood-themed restaurant and bar. Story, ambience, kitchen, menu and bar sections with call-to-reserve, WhatsApp and directions.</p>
-          <span class="go">Open site <i>↗</i></span>
-        </div>
-      </a>
-      <a class="site reveal" href="https://jagmag-nine.vercel.app/" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>jagmag-nine.vercel.app</span></div>
-          <div class="shot s-jagmag"><b>JagMag</b><small>Kitchen &amp; Banquet · Jaipur</small></div></div>
-        <div class="site-body">
-          <span class="tag">Concept · not official</span>
-          <h4>JagMag</h4>
-          <p>Curated kitchen and banquet concept — “हर शाम, जगमग” — with table reservations, banquet and event enquiries, menu and WhatsApp.</p>
-          <span class="go">Open site <i>↗</i></span>
-        </div>
-      </a>
+    <div class="rail-wrap">
+      <div class="rail">
+        <a class="site" href="https://shyam-vihar.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>shyam-vihar.vercel.app</span></div>
+            <div class="shot s-shyam"><b>Rajdhara<br>Shyam Vihar</b><small>Boraj, Jaipur</small></div></div>
+          <div class="site-body"><span class="tag live">Live project</span><h4>Rajdhara Shyam Vihar</h4>
+            <p>Plotted gated township near Boraj Fort, Jaipur. Bilingual Hindi–English page with amenities, location, site photos, a plot cost calculator and site-visit booking.</p>
+            <span class="go">Open site <i>↗</i></span></div>
+        </a>
+        <a class="site" href="https://shree-krishnam-bagh.edgeone.dev/" target="_blank" rel="noopener" data-cursor="Open">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>shree-krishnam-bagh.edgeone.dev</span></div>
+            <div class="shot s-bagh"><b>Shree<br>Krishnam Bagh</b><small>Morsar, Jaipur</small></div></div>
+          <div class="site-body"><span class="tag live">Live project</span><h4>Shree Krishnam Bagh</h4>
+            <p>Gated residential township at Morsar, Jaipur, also pitched for weekend farmhouses. Overview, price calculator, amenities, location and a free site-visit booking.</p>
+            <span class="go">Open site <i>↗</i></span></div>
+        </a>
+        <a class="site" href="https://mohanam-landing.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>mohanam-landing.vercel.app</span></div>
+            <div class="shot s-mohanam"><b>Mohanam</b><small>South Indian · Mansarovar</small></div></div>
+          <div class="site-body"><span class="tag">Concept · not official</span><h4>Mohanam</h4>
+            <p>Pure-veg South Indian restaurant landing page — “Bangalore, poured in Jaipur” — with signatures, filter kaapi, ambience, menu and visit info.</p>
+            <span class="go">Open site <i>↗</i></span></div>
+        </a>
+        <a class="site" href="https://lifafa-v2-standalone.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>lifafa-v2-standalone.vercel.app</span></div>
+            <div class="shot s-lifafa"><b>Lifafa</b><small>Restro &amp; Bar · Mansarovar</small></div></div>
+          <div class="site-body"><span class="tag">Concept · not official</span><h4>Lifafa Restro &amp; Bar</h4>
+            <p>Retro Bollywood-themed restaurant and bar. Story, ambience, kitchen, menu and bar sections with call-to-reserve, WhatsApp and directions.</p>
+            <span class="go">Open site <i>↗</i></span></div>
+        </a>
+        <a class="site" href="https://jagmag-nine.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>jagmag-nine.vercel.app</span></div>
+            <div class="shot s-jagmag"><b>JagMag</b><small>Kitchen &amp; Banquet · Jaipur</small></div></div>
+          <div class="site-body"><span class="tag">Concept · not official</span><h4>JagMag</h4>
+            <p>Curated kitchen and banquet concept — “हर शाम, जगमग” — with table reservations, banquet and event enquiries, menu and WhatsApp.</p>
+            <span class="go">Open site <i>↗</i></span></div>
+        </a>
+      </div>
     </div>
+    <div class="wrap rail-meter" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
 <!-- KEEPSAKE -->
-<section class="section keepsake dark" id="keepsake">
+<section class="section keepsake" id="keepsake" data-sec="keepsake">
   <div class="wrap ks-grid">
     <div class="ks-copy">
-      <p class="eyebrow lime reveal">[ The brand I built ]</p>
-      <h2 class="reveal">A business, <span class="script">one scan away.</span></h2>
-      <p class="lede reveal">GetKeepsake gives cafés, salons, gyms, clinics and shops a menu page, loyalty stamp card and WhatsApp ordering behind a single QR — ready in minutes. I designed it, built it and market it.</p>
-      <ul class="ks-facts reveal">
-        <li><b>₹1,000</b><span>one-time</span></li>
-        <li><b>5 min</b><span>to go live</span></li>
-        <li><b>0%</b><span>commission</span></li>
+      <p class="eyebrow" data-in>[ Sector 04 · The brand I built ]</p>
+      <h2 data-in>A business, <span class="script">one scan away.</span></h2>
+      <p class="lede" data-in>GetKeepsake gives cafés, salons, gyms, clinics and shops a menu page, loyalty stamp card and WhatsApp ordering behind a single QR — ready in minutes. I designed it, built it and market it.</p>
+      <ul class="ks-facts">
+        <li data-in><b>₹1,000</b><span>one-time</span></li>
+        <li data-in><b>5 min</b><span>to go live</span></li>
+        <li data-in><b>0%</b><span>commission</span></li>
       </ul>
-      <div class="cta reveal">
-        <a class="btn lime magnetic" href="https://getkeepsake.in" target="_blank" rel="noopener">For Business <i>↗</i></a>
+      <div class="cta" data-in>
+        <a class="btn orange magnetic" href="https://getkeepsake.in" target="_blank" rel="noopener">For Business <i>↗</i></a>
         <a class="btn outline magnetic" href="https://getkeepsake.in/gifts" target="_blank" rel="noopener">Gifts <i>↗</i></a>
       </div>
     </div>
-
-    <div class="ks-stage reveal" role="img" aria-label="Illustration: a QR card and a café page on a phone">
-      <div class="qr-card">
+    <div class="ks-stage" role="img" aria-label="Illustration: a QR card and a café page on a phone">
+      <div class="qr-card" data-float="-10">
         <small>GetKeepsake</small>
         <img src="assets/keepsake-qr.svg" alt="" width="132" height="132">
         <b>SCAN ME</b>
         <span>Menu · Offers · Pay</span>
       </div>
-      <div class="phone">
+      <div class="phone" data-float="14">
         <div class="p-banner">20% off combos today</div>
         <div class="p-head"><b>Brew &amp; Co.</b><i></i></div>
         <div class="p-cover"><span><i></i>Open now</span><em>ORDER NOW</em></div>
@@ -248,27 +244,27 @@
   <p class="wrap ks-note">Illustration of the product experience with sample café data.</p>
 </section>
 
-<!-- TOOLKIT -->
-<section class="section light" id="toolkit">
+<!-- LEARNING -->
+<section class="section light" id="toolkit" data-sec="toolkit">
   <div class="wrap">
-    <p class="eyebrow reveal">[ Toolkit &amp; learning ]</p>
-    <h2 class="reveal">Always <em>levelling up.</em></h2>
-    <p class="lede reveal">Courses I'm completing right now. Official badges appear here as they're awarded.</p>
+    <p class="eyebrow" data-in>[ Sector 05 · Learning ]</p>
+    <h2 data-in>Always <em>levelling up.</em></h2>
+    <p class="lede" data-in>Courses I'm completing right now. Official badges appear here as they're awarded.</p>
     <div class="badges">
-      <article class="badge reveal">
+      <article class="badge" data-in>
         <div class="badge-art"><img src="assets/badges/chatgpt.png" alt="ChatGPT course badge" onerror="this.parentElement.classList.add('empty');this.remove()"><span class="ph">C</span></div>
         <div><h3>ChatGPT</h3><p>AI foundations for work</p><span class="status">In progress</span></div>
       </article>
-      <article class="badge reveal">
+      <article class="badge" data-in>
         <div class="badge-art"><img src="assets/badges/claude.png" alt="Claude course badge" onerror="this.parentElement.classList.add('empty');this.remove()"><span class="ph">C</span></div>
         <div><h3>Claude</h3><p>Working with Claude</p><span class="status">In progress</span></div>
       </article>
-      <article class="badge reveal">
+      <article class="badge" data-in>
         <div class="badge-art"><img src="assets/badges/higgsfield.png" alt="Higgsfield course badge" onerror="this.parentElement.classList.add('empty');this.remove()"><span class="ph">H</span></div>
         <div><h3>Higgsfield</h3><p>AI image &amp; video creation</p><span class="status">In progress</span></div>
       </article>
     </div>
-    <div class="strengths reveal">
+    <div class="strengths" data-in>
       <div><h4>How I work</h4><ul><li>Positive, hardworking and punctual</li><li>Co-operative, confident, goal-oriented</li><li>Quick learner, keen on technology and business</li></ul></div>
       <div><h4>Languages</h4><ul><li>Hindi — Native</li><li>English — Proficient</li></ul></div>
       <div><h4>Based in</h4><ul><li>Bundi, Rajasthan, India</li></ul></div>
@@ -276,14 +272,15 @@
   </div>
 </section>
 
-<!-- CONTACT -->
-<footer class="contact" id="contact">
+<!-- CONTACT / FINISH LINE -->
+<footer class="contact" id="contact" data-sec="contact">
+  <div class="checker" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow reveal">[ Let's talk ]</p>
-    <h2 class="reveal">Looking for someone who <em>gets things done?</em></h2>
-    <a class="mail reveal" href="mailto:akshatjainsonujain2003@gmail.com?subject=Hiring%20%E2%80%94%20Akshat%20Jain">akshatjainsonujain2003@gmail.com <i>↗</i></a>
-    <div class="cta reveal">
-      <a class="btn ink magnetic" href="assets/Akshat-Jain-CV.pdf" download>Download CV <i>↓</i></a>
+    <p class="eyebrow" data-in>[ Finish line · Let's talk ]</p>
+    <h2 data-in>Looking for someone who <em>gets things done?</em></h2>
+    <a class="mail" data-in href="mailto:akshatjainsonujain2003@gmail.com?subject=Hiring%20%E2%80%94%20Akshat%20Jain">akshatjainsonujain2003@gmail.com <i>↗</i></a>
+    <div class="cta" data-in>
+      <a class="btn black magnetic" href="assets/Akshat-Jain-CV.pdf" download>Download CV <i>↓</i></a>
       <a class="btn line magnetic" href="https://getkeepsake.in" target="_blank" rel="noopener">Keepsake Business <i>↗</i></a>
       <a class="btn line magnetic" href="https://getkeepsake.in/gifts" target="_blank" rel="noopener">Keepsake Gifts <i>↗</i></a>
     </div>
@@ -293,7 +290,9 @@
 
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
