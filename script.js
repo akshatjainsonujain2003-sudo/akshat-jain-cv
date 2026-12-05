@@ -30,6 +30,28 @@
   }));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+
+  /* ---------- Live iframe previews (scaled, lazy) ---------- */
+  const vps = $$('.viewport');
+  const fit = vp => {
+    const w = +vp.dataset.w, hgt = +vp.dataset.h, f = $('iframe', vp);
+    vp.style.setProperty('--ar', w + '/' + hgt);
+    if (f) { f.style.width = w + 'px'; f.style.height = hgt + 'px'; }
+    vp.style.setProperty('--s', vp.clientWidth / w);
+  };
+  vps.forEach(fit);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => fit(e.target))); vps.forEach(v => ro.observe(v)); }
+  const loadFrame = f => { if (!f.dataset.src || f.src) return; f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = f.dataset.src; };
+  const frameIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { loadFrame($('iframe', en.target)); frameIO.unobserve(en.target); } }), { rootMargin: '300px 600px' });
+  vps.forEach(v => frameIO.observe(v));
+  /* Keepsake tabs: switch Business / Gifts in both devices */
+  $$('.ks-tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('.ks-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    $$('.ks-frame').forEach(f => { f.classList.remove('ready'); f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = b.dataset.url; });
+    const u = $('#ksUrl'); if (u) u.textContent = b.dataset.label;
+    const o = $('.ks-open'); if (o) o.href = b.dataset.url;
+  }));
+
   const loader = $('.loader'), countEl = $('#count'), barI = $('.loader-bar i');
 
   /* ---------- No-GSAP / reduced-motion fallback ---------- */
