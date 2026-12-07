@@ -440,3 +440,74 @@ body.loading .dock-fade,body.in-contact .dock-fade{opacity:0}
   .hero-art img{filter:drop-shadow(0 30px 50px rgba(232,80,2,.4))}
   .dock{bottom:22px}
 }
+
+/* =====================================================================
+   DESIGN PASS 2 — own type voice, plain labels, fewer identical cards
+   ===================================================================== */
+@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
+:root{--display:'Bricolage Grotesque','Inter Tight',system-ui,sans-serif;--mono:var(--sans);--g1:#636879;--g2:#4F5365}
+h1,h2,.job h3,.row h3,.site h4,.tool h3,.fan-meta h3,.loader .g,.mail,.facts b,.ks-facts b,.shot b{font-family:var(--display)}
+h2{font-size:clamp(2.2rem,8.5vw,4.6rem);letter-spacing:-.035em;line-height:1}
+.hero h1{letter-spacing:-.045em;line-height:.92}
+.section>.wrap>h2,.sec-head h2,.work-head h2{margin-bottom:0}
+
+/* small labels: plain sentence case instead of tracked caps */
+.pill,.tag,.chip,.avail,.loader-top,.loader-sub,.fan-k,.job h3 small,.strengths h4,.livebadge,.bar span{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:600}
+.pill,.tag,.chip,.avail{font-size:.8rem}
+.loader-top,.loader-sub{font-size:.85rem;color:var(--g1)}
+.fan-k{font-size:.82rem}
+.strengths h4{font-size:.95rem;color:var(--ink)}
+.job h3 small{font-size:.85rem}
+
+/* hero: two roles, two treatments; monogram as a tile */
+.hero h1 .r1{color:var(--ink)}
+.hero h1 .r2>span{display:inline-block;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.hero-art{position:absolute;top:104px;right:var(--pad);width:96px;height:96px;padding:11px;border-radius:30px;background:var(--glass);border:1px solid #fff;box-shadow:var(--shadow);opacity:1;transform:rotate(6deg);display:grid;place-items:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(232,80,2,.4))}
+.facts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(20,20,40,.12)}
+.facts b{display:block;font-size:1.02rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.facts span{display:block;margin-top:4px;font-size:.84rem;line-height:1.35;color:var(--g2)}
+@media (min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){
+  .hero-art{position:relative;top:auto;right:auto;width:min(100%,300px);height:auto;aspect-ratio:1;margin-left:auto;padding:38px;border-radius:72px;transform:rotate(4deg)}
+  .hero-art img{max-width:none;margin:0;filter:drop-shadow(0 22px 34px rgba(232,80,2,.45))}
+}
+
+/* experience / skills without fake numbering */
+.row{grid-template-columns:1fr}
+.row p{grid-column:auto}
+@media (min-width:700px){.row{grid-template-columns:1fr 1.2fr;align-items:baseline;gap:6px 40px}}
+.job h3{font-size:clamp(1.9rem,8vw,3.3rem);line-height:1}
+.job h3 em{color:var(--orange)}
+.job-top{gap:8px}
+
+/* tools: one panel, four rows (not four identical cards) */
+.tools{display:block;margin-top:30px;padding:6px 22px;border-radius:32px;background:var(--glass);border:1px solid #fff;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);grid-template-columns:none}
+.tool{display:grid;grid-template-columns:1fr;gap:2px;min-height:0;padding:18px 0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;border-bottom:1px solid rgba(20,20,40,.1);transform:none!important}
+.tool:last-child{border-bottom:0}
+.tool::before{display:none}
+.tool h3{margin:0;font-size:clamp(1.5rem,6.5vw,2.2rem);line-height:1.05}
+.tool p{margin:0;font-size:.95rem;color:var(--g2)}
+@media (min-width:700px){.tools{padding:8px 34px}.tool{grid-template-columns:1fr 1.2fr;align-items:baseline;gap:30px;min-height:0}}
+
+/* keepsake facts: one strip with dividers */
+.ks-facts{gap:0;margin:26px 0;padding:6px 0;border-radius:24px;background:var(--glass);border:1px solid #fff;box-shadow:var(--shadow)}
+.ks-facts li{border:0;border-radius:0;background:none;box-shadow:none;padding:12px 16px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ks-facts li+li{border-left:1px solid rgba(20,20,40,.1)}
+.ks-facts b{color:var(--orange)}
+.fan-meta h3{font-size:1.8rem}
+
+/* quieter hovers */
+.site:hover{transform:none}
+.tool:hover{transform:none}
+
+/* contact */
+.contact h2{font-family:var(--display);color:#fff}
+.contact h2 em{color:inherit}
+.mail{border-bottom-color:#fff;color:#fff}
+.contact .btn.black{background:#fff;color:var(--ink)}
+.contact .btn.line{border-color:rgba(255,255,255,.7);color:#fff}
+.contact .btn.line:hover{background:#fff;color:var(--orange)}
+.foot-bottom{color:#fff;border-top-color:rgba(255,255,255,.4)}
+.contact .eyebrow{display:none}

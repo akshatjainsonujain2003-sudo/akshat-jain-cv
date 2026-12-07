@@ -146,7 +146,6 @@
       .to('.hero .ln > span', { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: .09 }, '-=.35')
       .to('.hero-art img', { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.3, ease: 'power3.out' }, '<.1')
       .to('.hero [data-in]', { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .08 }, '-=.7')
-      .add(() => $$('.stats b').forEach(countUp), '-=.5')
       .add(() => loader.remove());
   };
   gsap.set(gs, { opacity: 0, yPercent: 40 });
@@ -161,13 +160,6 @@
 
   /* ---------- Scroll progress ---------- */
   gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
-
-  /* ---------- Generic reveals ---------- */
-  gsap.set('.section [data-in], .work [data-in], .contact [data-in]', { autoAlpha: 0, y: 40 });
-  ScrollTrigger.batch('.section [data-in], .work [data-in], .contact [data-in]', {
-    start: 'top 90%', once: true,
-    onEnter: els => gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .09, overwrite: true })
-  });
 
   /* ---------- Hero parallax + giant marquees driven by scroll ---------- */
   gsap.to('.hero-art img', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
