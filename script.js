@@ -25,7 +25,7 @@
     e.preventDefault(); setMenu(false);
     setTimeout(() => goTo(a.getAttribute('href')), 380);
   }));
-  $$('.lap a, .dock a, .job-link, .logo').forEach(a => a.addEventListener('click', e => {
+  $$('.dock a, .job-link, .logo').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href'); if (h && h[0] === '#') { e.preventDefault(); goTo(h); }
   }));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -102,8 +102,7 @@
     let cur = 'top';
     secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .5) cur = s.dataset.sec; });
     dockLinks.forEach(a => a.classList.toggle('on', a.dataset.d === dmap[cur]));
-    body.classList.toggle('in-contact', cur === 'contact');
-    body.classList.toggle('in-dark', cur === 'keepsake');
+    const sec = secs.find(s => s.dataset.sec === cur); body.dataset.tone = (sec && sec.dataset.tone) || 'white';
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();
@@ -162,11 +161,8 @@
   /* ---------- Scroll progress ---------- */
   gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
-  /* ---------- Hero parallax + giant marquees driven by scroll ---------- */
+  /* ---------- Hero parallax ---------- */
   gsap.to('.hero-art img', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.b1', { yPercent: 25, xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.giant-row.r1', { xPercent: 0 }, { xPercent: -50, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
-  gsap.fromTo('.giant-row.r2', { xPercent: -50 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
 
   /* ---------- Experience: sticky stack, previous cards recede ---------- */
   const jobs = $$('.job');
@@ -196,17 +192,6 @@
   /* ---------- Keepsake floating devices ---------- */
   $$('[data-float]').forEach(el => gsap.to(el, { y: +el.dataset.float, ease: 'none',
     scrollTrigger: { trigger: '.keepsake', start: 'top bottom', end: 'bottom top', scrub: true } }));
-
-  /* ---------- Contact gradient slides with scroll ---------- */
-  gsap.fromTo('.contact', { backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 0%', ease: 'none',
-    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
-  /* ---------- Lap tracker ---------- */
-  const lapLinks = $$('.lap a');
-  $$('[data-sec]').forEach(sec => ScrollTrigger.create({
-    trigger: sec, start: 'top 55%', end: 'bottom 55%',
-    onToggle: s => { if (s.isActive) { lapLinks.forEach(a => a.classList.toggle('on', a.dataset.s === sec.dataset.sec)); body.classList.toggle('in-work', sec.dataset.sec === 'work'); } }
-  }));
 
   /* ---------- Desktop: custom cursor + magnetic buttons ---------- */
   if (desktop) {
