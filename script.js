@@ -103,6 +103,7 @@
     secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .5) cur = s.dataset.sec; });
     dockLinks.forEach(a => a.classList.toggle('on', a.dataset.d === dmap[cur]));
     body.classList.toggle('in-contact', cur === 'contact');
+    body.classList.toggle('in-dark', cur === 'keepsake');
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();
