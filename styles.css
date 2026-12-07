@@ -1,6 +1,6 @@
 /* Akshat Jain — portfolio
    On Track style: black stage, saffron-orange light, huge type, scroll-driven motion.
-   Arches (jharokha windows) frame the GetKeepsake previews. Glass only on the floating chrome. */
+   Glass only on the floating chrome. */
 
 @font-face{font-family:'Inter Tight';font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:700;font-display:swap;src:url(assets/fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
@@ -19,7 +19,7 @@
   --display:'Bricolage Grotesque','Inter Tight',system-ui,sans-serif;
   --script:'Mr Dafoe',cursive;
   --pad:clamp(20px,5vw,56px); --max:1180px;
-  --arch:999px 999px 28px 28px;
+  
   --shadow:0 24px 40px -28px rgba(0,0,0,.9);
   --glass:rgba(28,28,28,.7);
   --navbg:#000;
@@ -217,7 +217,7 @@ h2{font-size:clamp(2.2rem,9vw,4.6rem)}
 .ks-tabs button.on{background:var(--paper);color:var(--ink)}
 .fan{position:relative;width:100%;height:clamp(310px,86vw,400px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .fan::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(241,96,1,.5),rgba(193,8,1,.2) 60%,transparent);pointer-events:none}
-.fcard{position:absolute;left:50%;top:10px;width:min(58vw,240px);margin-left:calc(min(58vw,240px) / -2);aspect-ratio:4/5.2;border-radius:var(--arch);overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 44px -22px rgba(0,0,0,.9);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;cursor:pointer}
+.fcard{position:absolute;left:50%;top:10px;width:min(58vw,240px);margin-left:calc(min(58vw,240px) / -2);aspect-ratio:4/5.2;border-radius:24px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 44px -22px rgba(0,0,0,.9);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;cursor:pointer}
 .fcard img{width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
 .fcard.is-on{cursor:default}
 .fan-meta{text-align:center;max-width:34ch}
