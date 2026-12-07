@@ -64,8 +64,9 @@
         const a = Math.abs(o);
         if (Math.abs(o - prevO[i]) > 2.5) { c.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => c.style.transition = '')); }
         prevO[i] = o;
-        c.style.transform = 'translateX(' + (o * 44) + '%) scale(' + (1 - a * .14) + ') rotate(' + (o * 6) + 'deg)';
-        c.style.zIndex = 10 - a * 2; c.style.opacity = a > 1.5 ? 0 : 1 - a * .22;
+        c.style.transform = 'translateX(' + (o * 32) + '%) scale(' + (1 - a * .1) + ') rotate(' + (o * 4) + 'deg)';
+        c.style.filter = 'brightness(' + (1 - a * .5) + ')';
+        c.style.zIndex = 10 - a * 2; c.style.opacity = a > 1.5 ? 0 : 1;
         c.style.pointerEvents = a > 1.5 ? 'none' : 'auto';
         c.classList.toggle('is-on', o === 0);
       });
