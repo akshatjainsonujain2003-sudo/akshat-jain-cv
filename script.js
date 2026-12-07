@@ -162,6 +162,9 @@
   gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
   /* ---------- Hero parallax ---------- */
+  gsap.to('.b1', { yPercent: 25, xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.giant-row.r1', { xPercent: 0 }, { xPercent: -50, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+  gsap.fromTo('.giant-row.r2', { xPercent: -50 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
   gsap.to('.hero-art img', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Experience: sticky stack, previous cards recede ---------- */
@@ -192,6 +195,8 @@
   /* ---------- Keepsake floating devices ---------- */
   $$('[data-float]').forEach(el => gsap.to(el, { y: +el.dataset.float, ease: 'none',
     scrollTrigger: { trigger: '.keepsake', start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  gsap.fromTo('.contact', { backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 0%', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   /* ---------- Desktop: custom cursor + magnetic buttons ---------- */
   if (desktop) {
