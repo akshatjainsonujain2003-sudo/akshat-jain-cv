@@ -25,7 +25,7 @@
     e.preventDefault(); setMenu(false);
     setTimeout(() => goTo(a.getAttribute('href')), 380);
   }));
-  $$('.lap a, .job-link, .logo').forEach(a => a.addEventListener('click', e => {
+  $$('.lap a, .dock a, .job-link, .logo').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href'); if (h && h[0] === '#') { e.preventDefault(); goTo(h); }
   }));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -47,14 +47,65 @@
   const loadFrame = f => { if (!f || !f.dataset.src || f.src) return; f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = f.dataset.src; };
   const frameIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { loadFrame($('iframe', en.target)); frameIO.unobserve(en.target); } }), { rootMargin: '300px 600px' });
   vps.forEach(v => frameIO.observe(v));
-  /* Keepsake tabs: swap Business / Gifts screenshots */
-  $$('.ks-tabs button').forEach(b => b.addEventListener('click', () => {
-    $$('.ks-tabs button').forEach(x => x.classList.toggle('on', x === b));
-    const key = b.dataset.url.includes('/gifts') ? 'gifts' : 'biz';
-    $$('.pan').forEach(p => { p.classList.add('swap'); setTimeout(() => { p.src = p.dataset[key]; p.classList.remove('swap'); }, 300); });
-    const u = $('#ksUrl'); if (u) u.textContent = b.dataset.label;
-    const o = $('.ks-open'); if (o) o.href = b.dataset.url;
-  }));
+  /* Keepsake: fanned preview cards + Business / Gifts tabs */
+  const fan = $('#fan');
+  if (fan) {
+    const cards = $$('.fcard', fan), n = cards.length, dots = $$('#fanDots i');
+    const meta = [
+      ['For Business', 'Mobile page', 'QR menu, loyalty card and WhatsApp orders for local businesses.', 'https://getkeepsake.in'],
+      ['For Business', 'Website', 'A shop page, menu and UPI behind a single QR — ready in minutes.', 'https://getkeepsake.in'],
+      ['Gifts', 'Mobile page', 'Personalised digital keepsakes: photos, a song and a letter.', 'https://getkeepsake.in/gifts'],
+      ['Gifts', 'Website', 'Opened from a QR card, shared by link — from ₹99.', 'https://getkeepsake.in/gifts']
+    ];
+    const prevO = new Array(n).fill(0); let act = 0, timer = null, touched = false;
+    const render = () => {
+      cards.forEach((c, i) => {
+        let o = ((i - act) % n + n) % n; if (o > n / 2) o -= n;
+        const a = Math.abs(o);
+        if (Math.abs(o - prevO[i]) > 2.5) { c.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => c.style.transition = '')); }
+        prevO[i] = o;
+        c.style.transform = 'translateX(' + (o * 44) + '%) scale(' + (1 - a * .14) + ') rotate(' + (o * 6) + 'deg)';
+        c.style.zIndex = 10 - a * 2; c.style.opacity = a > 1.5 ? 0 : 1 - a * .22;
+        c.style.pointerEvents = a > 1.5 ? 'none' : 'auto';
+        c.classList.toggle('is-on', o === 0);
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === act));
+      const m = meta[act];
+      $('#fanT').textContent = m[0]; $('#fanK').textContent = 'GetKeepsake · ' + m[1]; $('#fanS').textContent = m[2];
+      $$('.ks-tabs button').forEach((b, i) => b.classList.toggle('on', i === (act < 2 ? 0 : 1)));
+      const o = $('.ks-open'); if (o) o.href = m[3];
+    };
+    const go = d => { act = (act + d + n) % n; render(); };
+    const stop = () => { touched = true; clearInterval(timer); };
+    $('#fanPrev').addEventListener('click', () => { stop(); go(-1); });
+    $('#fanNext').addEventListener('click', () => { stop(); go(1); });
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== act) { stop(); act = i; render(); } }));
+    $$('.ks-tabs button').forEach((b, i) => b.addEventListener('click', () => { stop(); act = i * 2; render(); }));
+    let sx = null;
+    fan.addEventListener('pointerdown', e => { sx = e.clientX; });
+    fan.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { stop(); go(dx < 0 ? 1 : -1); } });
+    render();
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => {
+        clearInterval(timer);
+        if (en.isIntersecting && !touched) timer = setInterval(() => go(1), 4200);
+      }), { threshold: .4 }).observe(fan);
+    }
+  }
+
+  /* Floating dock: highlight the current section */
+  const dockLinks = $$('.dock a'), secs = $$('[data-sec]');
+  const dmap = { top: 'top', experience: 'experience', value: 'experience', work: 'work', keepsake: 'keepsake', toolkit: 'keepsake', contact: 'contact' };
+  let ticking = false;
+  const spy = () => {
+    ticking = false;
+    let cur = 'top';
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .5) cur = s.dataset.sec; });
+    dockLinks.forEach(a => a.classList.toggle('on', a.dataset.d === dmap[cur]));
+    body.classList.toggle('in-contact', cur === 'contact');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
 
   const loader = $('.loader'), gs = $$('.loader .g'), barI = $('.loader-bar i');
 
@@ -128,7 +179,7 @@
   const jobs = $$('.job');
   jobs.forEach((j, i) => {
     if (i === jobs.length - 1) return;
-    gsap.fromTo(j, { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.6)', ease: 'none',
+    gsap.fromTo(j, { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.93)', ease: 'none',
       scrollTrigger: { trigger: jobs[i + 1], start: 'top 85%', end: () => 'top ' + (96 + i * 18) + 'px', scrub: true } });
   });
 
