@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayanti Mittal Portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a 3D motion graphic designer and video editor. Visitors watch an animated intro, read an about sheet styled as an ID card on a lanyard with tools, experience and education, browse what she does, and reach her by email or WhatsApp. Bold fuchsia and aqua poster look with a big PORTFOLIO title, scrolling strip and sticker shapes, like a Behance personal portfolio.">
+<meta name="description" content="Portfolio of Jayanti Mittal, 3D motion graphic designer and video editor in Jaipur. Blender, After Effects, Premiere Pro, Photoshop, Illustrator and more.">
+<meta name="theme-color" content="#151515">
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:500;font-display:swap;src:url(assets/fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:200;font-style:italic;font-display:swap;src:url(assets/fonts/poppins-latin-200-italic.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:300;font-style:italic;font-display:swap;src:url(assets/fonts/poppins-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:Hand;font-weight:600;font-display:swap;src:url(assets/fonts/caveat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Brush;font-weight:400;font-display:swap;src:url(assets/fonts/mr-dafoe-latin-400-normal.woff2) format('woff2')}
+
+:root{
+  --aqua:#9FD3D8; --aqua-d:#4E9FA8; --fuchsia:#C23E75; --fuchsia-d:#8E2654;
+  --ink:#151515; --paper:#F3EEE4; --white:#fff;
+  --pad:clamp(18px,5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:P,system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+
+/* ---------- Cover ---------- */
+.cover{position:relative;color:#fff;padding:22px var(--pad) 56px;overflow:hidden;
+  background:linear-gradient(180deg,var(--fuchsia) 0%,#a13265 42%,#3b1426 78%,var(--ink) 100%)}
+.cover::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(#000 40%,transparent 85%);mask-image:linear-gradient(#000 40%,transparent 85%)}
+.cover>*{position:relative}
+.labels{display:flex;justify-content:space-between;gap:12px;font-style:italic;font-weight:300;font-size:clamp(.85rem,2.4vw,1.15rem)}
+.title{margin:clamp(40px,8vw,70px) auto 0;text-align:center;font-size:clamp(3.4rem,16vw,11rem);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.title b{font-weight:800}
+.title i{font-weight:200;position:relative}
+.title .star{font-size:.32em;color:var(--ink);position:absolute;right:.42em;top:.34em}
+.stage{position:relative;max-width:980px;margin:clamp(20px,4vw,34px) auto 0}
+.pill{position:relative;border-radius:clamp(26px,6vw,70px);overflow:hidden;background:var(--ink);border:clamp(4px,1vw,8px) solid var(--ink);box-shadow:0 0 0 clamp(3px,.6vw,5px) var(--aqua),0 40px 60px -30px rgba(0,0,0,.8)}
+.pill video{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--paper)}
+.replay{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:99px;background:rgba(21,21,21,.82);color:#fff;font:500 .82rem P,sans-serif;cursor:pointer;opacity:0;transition:opacity .4s}
+.replay.show{opacity:1}
+.replay svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;z-index:2;right:-6px;bottom:-26px;width:clamp(92px,17vw,150px);aspect-ratio:1;display:grid;place-items:center;text-align:center;color:#fff;
+  background:var(--ink);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);transform:rotate(12deg)}
+.badge::before{content:"";position:absolute;inset:6px;background:var(--fuchsia);clip-path:inherit}
+.badge::after{content:"";position:absolute;inset:11px;background:var(--ink);clip-path:inherit}
+.badge span{position:relative;z-index:1;font-family:Hand;font-weight:600;font-size:clamp(1.05rem,3.2vw,1.7rem);line-height:.95}
+.burst{position:absolute;z-index:2;left:-4px;top:-26px;width:clamp(70px,13vw,118px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink);background:var(--aqua);transform:rotate(-10deg);
+  clip-path:polygon(50% 0,59% 14%,75% 7%,77% 24%,93% 25%,86% 41%,100% 50%,86% 59%,93% 75%,77% 76%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 76%,7% 75%,14% 59%,0 50%,14% 41%,7% 25%,23% 24%,25% 7%,41% 14%)}
+.burst span{font-weight:700;font-size:clamp(.62rem,1.8vw,.95rem);line-height:1.05;text-align:center}
+.welcome{margin-top:clamp(44px,7vw,60px);text-align:center;font-weight:500;font-size:clamp(1.2rem,3.6vw,1.8rem)}
+.welcome small{display:block;margin-top:4px;font-size:.55em;font-weight:400;opacity:.75}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;border-block:2px solid #fff;padding:10px 0}
+.track{display:flex;width:max-content;animation:run 22s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-weight:500;font-size:clamp(1.1rem,3.4vw,1.8rem);letter-spacing:.02em;white-space:nowrap}
+.track .star{font-size:.6em;color:var(--aqua)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- About ---------- */
+.about{position:relative;background:var(--aqua);padding:0 var(--pad) clamp(56px,8vw,90px);overflow:hidden}
+.about-in{max-width:1180px;margin:0 auto;display:grid;gap:clamp(30px,5vw,50px);align-items:start}
+.lanyard{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:0}
+.strap{width:30px;height:clamp(70px,12vw,120px);background:repeating-linear-gradient(90deg,var(--fuchsia-d) 0 2px,var(--fuchsia) 2px 6px);box-shadow:inset 0 -10px 12px -8px rgba(0,0,0,.35)}
+.clip{width:18px;height:34px;margin-top:-4px;border:3px solid #9aa0a6;border-radius:9px 9px 4px 4px;background:linear-gradient(90deg,#d7dade,#8d9298)}
+.idcard{position:relative;width:min(78vw,300px);margin-top:-6px;padding:16px 16px 22px;background:#fff;border-radius:20px;box-shadow:0 30px 44px -22px rgba(0,0,0,.55);transform:rotate(-4deg);transform-origin:50% 0}
+.idcard::before{content:"";position:absolute;left:50%;top:10px;width:54px;height:9px;margin-left:-27px;border-radius:9px;background:var(--fuchsia)}
+.photo{position:relative;margin-top:16px;border:3px solid var(--fuchsia);border-radius:16px;overflow:hidden;aspect-ratio:4/4.6;background:#d9d9d9}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.idcard .burst{left:-14px;top:6px;width:56px;background:var(--ink)}
+.hi{margin-top:16px;text-align:center;font-weight:800;font-size:1.25rem;line-height:1.05;text-transform:uppercase}
+.sign{display:block;text-align:center;font-family:Brush;font-size:3.6rem;line-height:1;color:var(--fuchsia);margin-top:2px;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.idcard .role{margin-top:10px;text-align:center;font-size:.82rem;font-weight:500;color:#555}
+
+.sheet{position:relative;background:#fff;padding:clamp(26px,4vw,48px);box-shadow:0 30px 50px -30px rgba(0,0,0,.5);transform:rotate(1.2deg);margin-top:clamp(0px,2vw,40px)}
+.cols{display:grid;gap:30px}
+.blk h2{display:inline-block;font-weight:700;font-size:1.35rem;line-height:1.2;padding-bottom:4px;border-bottom:4px solid var(--ink);margin-bottom:14px}
+.blk+.blk{margin-top:30px}
+.contact-list li{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:8px}
+.contact-list svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--fuchsia);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact-list a{border-bottom:1px solid transparent}
+.contact-list a:hover{border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tools li{text-align:center;font-size:.66rem;font-weight:500;line-height:1.15;color:#444}
+.tools img{width:100%;max-width:54px;aspect-ratio:1;margin:0 auto 5px;border-radius:12px;object-fit:contain;background:#fff}
+.strengths{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.strengths li{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;line-height:1.3}
+.strengths .star{flex:none;font-size:.85rem;margin-top:2px;color:var(--ink)}
+.item+.item{margin-top:16px}
+.item h3{font-weight:700;font-size:1rem;line-height:1.3}
+.item .org{font-size:.86rem;color:#444}
+.item .when{font-size:.82rem;font-weight:500;font-style:italic;color:var(--fuchsia)}
+.item ul{margin-top:6px}
+.item ul li{position:relative;padding-left:14px;font-size:.85rem;color:#333;line-height:1.45}
+.item ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--aqua-d)}
+.langs{display:flex;gap:36px}
+.langs b{display:block;font-weight:700}
+.langs span{font-size:.85rem;color:#444}
+
+/* ---------- Work ---------- */
+.work{background:var(--ink);color:#fff}
+.work-head{position:relative;padding:clamp(70px,11vw,130px) var(--pad);text-align:center;overflow:hidden}
+.work-head h2{position:relative;z-index:0;isolation:isolate;display:inline-block;font-weight:800;font-size:clamp(3.2rem,14vw,9.5rem);line-height:.9;letter-spacing:-.03em}
+.work-head h2 i{font-weight:200}
+.work-head .b1,.work-head .b2{position:absolute;width:clamp(54px,10vw,96px);background:var(--fuchsia)}
+.work-head .b1{left:-.55em;top:-.42em;z-index:-1}
+.work-head .b2{right:-.4em;bottom:-.3em;background:var(--aqua);z-index:-1}
+.work-head p{max-width:46ch;margin:22px auto 0;font-size:1rem;color:rgba(255,255,255,.75)}
+.panel{position:relative;padding:clamp(28px,5vw,56px) var(--pad) clamp(40px,6vw,70px)}
+.panel.p1{background:var(--fuchsia);color:#fff}
+.panel.p2{background:var(--aqua);color:var(--ink)}
+.panel.p3{background:var(--paper);color:var(--ink)}
+.panel-top{display:flex;justify-content:space-between;gap:12px;padding-right:clamp(70px,12vw,110px);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.tab{position:absolute;right:var(--pad);top:0;padding:10px 14px 12px;background:var(--ink);color:#fff;font-weight:800;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1}
+.panel h3{margin-top:clamp(26px,5vw,44px);font-weight:800;font-size:clamp(2.2rem,8vw,4.8rem);line-height:.95;letter-spacing:-.03em}
+.panel h3 i{font-weight:200}
+.panel p{max-width:56ch;margin-top:16px;font-size:1rem;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.82rem;font-weight:500}
+.chips img{width:24px;height:24px;border-radius:6px}
+
+/* ---------- Contact ---------- */
+.contact{position:relative;background:var(--ink);color:#fff;padding:clamp(70px,11vw,120px) var(--pad) 30px;overflow:hidden}
+.contact-in{max-width:1180px;margin:0 auto}
+.contact h2{font-weight:800;font-size:clamp(2.6rem,11vw,7rem);line-height:.92;letter-spacing:-.03em;max-width:12ch}
+.contact h2 i{font-weight:200;color:var(--aqua)}
+.mail{display:inline-block;margin-top:30px;font-weight:700;font-size:clamp(1.05rem,4.6vw,2rem);border-bottom:3px solid var(--fuchsia);word-break:break-all}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:700;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.f{background:var(--fuchsia);color:#fff}
+.btn.a{background:var(--aqua);color:var(--ink)}
+.btn.o{border:2px solid rgba(255,255,255,.5);color:#fff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:70px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem;color:rgba(255,255,255,.65)}
+.contact .burst{left:auto;right:6%;top:40px;background:var(--fuchsia);color:#fff}
+
+/* ---------- Wider screens ---------- */
+@media (min-width:760px){
+  .cols{grid-template-columns:1fr 1fr;gap:44px}
+  .tools{grid-template-columns:repeat(5,1fr)}
+  .panel-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+}
+@media (min-width:1000px){
+  .about-in{grid-template-columns:330px 1fr;gap:40px}
+  .lanyard{position:sticky;top:0}
+  .sheet{margin-top:60px}
+  .idcard{width:300px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="labels"><span>Motion design</span><span>Video editing</span><span>2026</span></div>
+  <h1 class="title" aria-label="Portfolio"><b>PORT</b><i>FOLIO<span class="star" aria-hidden="true"></span></i></h1>
+  <div class="stage">
+    <div class="burst" aria-hidden="true"><span>3D +<br>Motion</span></div>
+    <div class="pill">
+      <video id="intro" src="assets/intro.mp4" poster="assets/intro-end.jpg" muted playsinline autoplay preload="auto" aria-label="Animated introduction: Jayanti Mittal, video editor and motion designer"></video>
+      <button class="replay" id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Play again</button>
+    </div>
+    <div class="badge" aria-hidden="true"><span>Open<br>to work</span></div>
+  </div>
+  <p class="welcome">Welcome<small>Jayanti Mittal · Jaipur</small></p>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i></span>
+  <span>ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i> ABOUT ME <i class="star"></i></span>
+</div></div>
+
+<section class="about" id="about" aria-label="About Jayanti">
+  <div class="about-in">
+    <div class="lanyard">
+      <div class="strap" aria-hidden="true"></div>
+      <div class="clip" aria-hidden="true"></div>
+      <div class="idcard">
+        <div class="photo">
+          <img src="assets/jayanti.webp" alt="Jayanti Mittal" width="620" height="690">
+        </div>
+        <div class="burst" aria-hidden="true"></div>
+        <p class="hi">Hi :)<br>I'm</p>
+        <span class="sign">Jayanti</span>
+        <p class="role">3D Motion Graphic Designer and Video Editor</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="cols">
+        <div>
+          <div class="blk">
+            <h2>Contact</h2>
+            <ul class="contact-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+918302484170">+91 83024 84170</a></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:jayantimittal90@gmail.com">jayantimittal90@gmail.com</a></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jaipur, Rajasthan</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h2>Tools</h2>
+            <ul class="tools">
+              <li><img src="assets/tools/ai.webp" alt="" loading="lazy">Illustrator</li>
+              <li><img src="assets/tools/ps.webp" alt="" loading="lazy">Photoshop</li>
+              <li><img src="assets/tools/id.webp" alt="" loading="lazy">InDesign</li>
+              <li><img src="assets/tools/pr.webp" alt="" loading="lazy">Premiere Pro</li>
+              <li><img src="assets/tools/ae.webp" alt="" loading="lazy">After Effects</li>
+              <li><img src="assets/tools/au.webp" alt="" loading="lazy">Audition</li>
+              <li><img src="assets/tools/blender.webp" alt="" loading="lazy">Blender</li>
+              <li><img src="assets/tools/capcut.webp" alt="" loading="lazy">CapCut</li>
+              <li><img src="assets/tools/lr.webp" alt="" loading="lazy">Lightroom</li>
+              <li><img src="assets/tools/canva.webp" alt="" loading="lazy">Canva</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h2>Strengths</h2>
+            <ul class="strengths">
+              <li><i class="star"></i>3D modeling and animation</li>
+              <li><i class="star"></i>Motion graphics</li>
+              <li><i class="star"></i>Video editing and colour</li>
+              <li><i class="star"></i>On-site videography</li>
+              <li><i class="star"></i>Social media creatives</li>
+              <li><i class="star"></i>Handling client briefs</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h2>Education</h2>
+            <div class="item"><h3>Bachelor of Commerce</h3><p class="org">Maharaja Ganga Singh University, Bikaner</p><p class="when">2023 – 2026 · CGPA 7.0</p></div>
+            <div class="item"><h3>Class XII</h3><p class="org">Suraj Public School, Sardarshahar</p><p class="when">85%</p></div>
+            <div class="item"><h3>Class X</h3><p class="org">Krishna Public School, Sardarshahar</p><p class="when">84%</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="blk">
+            <h2>Experience</h2>
+            <div class="item">
+              <h3>Videographer and Video Editor</h3>
+              <p class="org">Rajdhara Colonizers, in-house, Jaipur</p>
+              <p class="when">Mar 2026 – Present</p>
+              <ul>
+                <li>Shot on-site promotional videos for real estate projects.</li>
+                <li>Edited videos end to end: cuts, transitions, audio clean-up and colour.</li>
+                <li>Created reels, social videos and creatives for promotions.</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h3>Graphic Designer and Video Editor</h3>
+              <p class="org">Sosalgram, in-house, Jaipur</p>
+              <p class="when">Jan 2026 – Mar 2026</p>
+              <ul>
+                <li>Handled design and video for several client accounts at once.</li>
+                <li>Designed social creatives and promotions from client briefs.</li>
+                <li>Edited brand videos and delivered on deadline.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="blk">
+            <h2>Training</h2>
+            <div class="item">
+              <h3>Diploma in Graphic Design, Video Editing and 3D Modeling</h3>
+              <p class="org">Arena Animation, C-Scheme, Jaipur</p>
+              <p class="when">Currently pursuing</p>
+              <ul>
+                <li>Hands-on in Blender, After Effects, Premiere Pro, Photoshop, Illustrator and Audition.</li>
+                <li>Designed graphics for "Amaze", an event organised by Arena Animation.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="blk">
+            <h2>Languages</h2>
+            <div class="langs"><div><b>Hindi</b><span>Native</span></div><div><b>English</b><span>Working</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="What I do">
+  <div class="work-head grid-bg">
+    <h2><span class="burst b1" aria-hidden="true"></span>MY <i>WORK</i><span class="burst b2" aria-hidden="true"></span></h2>
+    <p>Three things I do every day: build in 3D, make graphics move and cut footage into stories.</p>
+  </div>
+
+  <article class="panel p1">
+    <span class="tab" aria-hidden="true">01</span>
+    <div class="panel-top"><span>3D and motion</span><span>Jaipur</span></div>
+    <div class="panel-grid">
+      <h3>3D <i>&amp;</i><br>Motion</h3>
+      <div>
+        <p>Modeling, animation and motion graphics: logo reveals, titles and explainer pieces that give a brand some movement.</p>
+        <ul class="chips"><li><img src="assets/tools/blender.webp" alt="">Blender</li><li><img src="assets/tools/ae.webp" alt="">After Effects</li><li><img src="assets/tools/ai.webp" alt="">Illustrator</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel p2">
+    <span class="tab" aria-hidden="true">02</span>
+    <div class="panel-top"><span>Video</span><span>Jaipur</span></div>
+    <div class="panel-grid">
+      <h3>Shoot <i>&amp;</i><br>Edit</h3>
+      <div>
+        <p>On-site shoots for real estate and brands, then the full edit: cuts, transitions, sound clean-up and colour, sized for reels and ads.</p>
+        <ul class="chips"><li><img src="assets/tools/pr.webp" alt="">Premiere Pro</li><li><img src="assets/tools/au.webp" alt="">Audition</li><li><img src="assets/tools/capcut.webp" alt="">CapCut</li><li><img src="assets/tools/lr.webp" alt="">Lightroom</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel p3">
+    <span class="tab" aria-hidden="true">03</span>
+    <div class="panel-top"><span>Design</span><span>Jaipur</span></div>
+    <div class="panel-grid">
+      <h3>Social <i>&amp;</i><br>Print</h3>
+      <div>
+        <p>Social media creatives, promotions and event graphics built from the client's brief and delivered on time.</p>
+        <ul class="chips"><li><img src="assets/tools/ps.webp" alt="">Photoshop</li><li><img src="assets/tools/id.webp" alt="">InDesign</li><li><img src="assets/tools/canva.webp" alt="">Canva</li></ul>
+      </div>
+    </div>
+  </article>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="burst" aria-hidden="true"><span>Say<br>hi!</span></div>
+  <div class="contact-in">
+    <h2>Let's make something <i>move.</i></h2>
+    <a class="mail" href="mailto:jayantimittal90@gmail.com">jayantimittal90@gmail.com</a>
+    <div class="cta">
+      <a class="btn f" href="mailto:jayantimittal90@gmail.com">Email me</a>
+      <a class="btn a" href="https://wa.me/918302484170" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn o" href="tel:+918302484170">Call +91 83024 84170</a>
+    </div>
+    <div class="foot"><span>Jayanti Mittal · 3D Motion Graphic Designer and Video Editor</span><span>Jaipur, Rajasthan</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('intro'), r=document.getElementById('replay');
+  if(!v) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ try{v.removeAttribute('autoplay');v.pause();}catch(e){} r.classList.add('show'); }
+  v.addEventListener('ended',function(){ r.classList.add('show'); });
+  r.addEventListener('click',function(){ r.classList.remove('show'); try{v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){r.classList.add('show');});}catch(e){} });
+  // play when scrolled back into view only if it hasn't finished
+  var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){ r.classList.add('show'); });
+})();
+</script>
+</body>
+</html>
