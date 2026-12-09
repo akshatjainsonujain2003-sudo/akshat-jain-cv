@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jayanti Mittal Portfolio</title>
-<meta name="claude:search" content="A one-page portfolio website for a 3D motion graphic designer and video editor. Visitors watch an animated intro, read an about sheet styled as an ID card on a lanyard with tools, experience and education, browse what she does, and reach her by email or WhatsApp. Bold fuchsia and aqua poster look with a big PORTFOLIO title, scrolling strip and sticker shapes, like a Behance personal portfolio.">
+<meta name="claude:search" content="A one-page portfolio website for a 3D motion graphic designer and video editor. Visitors watch an animated intro, read an about sheet styled as an ID card on a lanyard, browse two nine-post Instagram campaign feeds in a tap-to-enlarge viewer, open the full portfolio folder, and reach her by email or WhatsApp. Bold fuchsia and aqua poster look with a big PORTFOLIO title, scrolling strip and sticker shapes, like a Behance personal portfolio.">
 <meta name="description" content="Portfolio of Jayanti Mittal, 3D motion graphic designer and video editor in Jaipur. Blender, After Effects, Premiere Pro, Photoshop, Illustrator and more.">
 <meta name="theme-color" content="#151515">
 <style>
@@ -121,7 +121,7 @@ ul{list-style:none}
 .panel.p1{background:var(--fuchsia);color:#fff}
 .panel.p2{background:var(--aqua);color:var(--ink)}
 .panel.p3{background:var(--paper);color:var(--ink)}
-.panel-top{display:flex;justify-content:space-between;gap:12px;padding-right:clamp(70px,12vw,110px);font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.panel-top{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
 .tab{position:absolute;right:var(--pad);top:0;padding:10px 14px 12px;background:var(--ink);color:#fff;font-weight:800;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1}
 .panel h3{margin-top:clamp(26px,5vw,44px);font-weight:800;font-size:clamp(2.2rem,8vw,4.8rem);line-height:.95;letter-spacing:-.03em}
 .panel h3 i{font-weight:200}
@@ -157,6 +157,52 @@ ul{list-style:none}
   .sheet{margin-top:60px}
   .idcard{width:300px}
 }
+
+/* ---------- Campaigns ---------- */
+.camp{position:relative;padding:clamp(44px,7vw,90px) var(--pad)}
+.c-dip{background:linear-gradient(180deg,#CFE6F7,#9CCBEB);color:#0E2A6B}
+.c-ring{background:linear-gradient(180deg,#F8D3DF,#EFA8BF);color:#8C0F1E}
+.camp-in{max-width:1180px;margin:0 auto;display:grid;gap:clamp(24px,4vw,50px);align-items:center}
+.camp-k{font-size:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.camp h3{margin-top:10px;font-weight:800;font-size:clamp(3rem,12vw,6.4rem);line-height:.9;letter-spacing:-.03em}
+.camp h3 small{display:block;margin-top:8px;font-size:clamp(1.1rem,3.4vw,1.5rem);font-weight:200;font-style:italic;letter-spacing:0}
+.camp-copy>p:not(.camp-k){max-width:46ch;margin-top:16px;color:#1d1d1d}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,10px)}
+.tile{display:block;width:100%;padding:0;border:0;border-radius:clamp(8px,1.4vw,14px);overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 14px 24px -16px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tile img{width:100%;aspect-ratio:388/436;object-fit:cover}
+@media (hover:hover){.tile:hover{transform:translateY(-6px) rotate(-1.5deg) scale(1.03);box-shadow:0 26px 34px -18px rgba(0,0,0,.7)}}
+.drive{padding:clamp(50px,8vw,90px) var(--pad);text-align:center;background:var(--ink)}
+.drive p{max-width:40ch;margin:0 auto 22px;color:rgba(255,255,255,.75)}
+.btn.big{min-height:60px;padding:0 32px;font-size:1.05rem;box-shadow:0 0 0 0 rgba(194,62,117,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(194,62,117,0)}100%{box-shadow:0 0 0 0 rgba(194,62,117,0)}}
+.sub{background:var(--ink);color:#fff;text-align:center;font-weight:800;font-size:clamp(2.2rem,8vw,4.4rem);letter-spacing:-.03em;padding:0 var(--pad) clamp(40px,6vw,70px)}
+@media (min-width:900px){.camp-in{grid-template-columns:.8fr 1.2fr}.c-ring .camp-copy{order:2}}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(10,10,10,.92);padding:20px}
+.lb.open{display:grid;animation:fadeIn .25s}
+.lb img{max-width:min(92vw,560px);max-height:80vh;border-radius:16px;box-shadow:0 30px 60px -20px #000}
+.lb button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:700 1.4rem P,sans-serif;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%;margin-top:-24px}.lb .nx{right:12px;top:50%;margin-top:-24px}
+.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:.9rem;padding:0 70px}
+@keyframes fadeIn{from{opacity:0}}
+
+/* ---------- Motion ---------- */
+.rv{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.title b,.title i{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.title i{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(60%)}}
+.badge{animation:pop .7s .6s cubic-bezier(.3,1.6,.5,1) both,wob 6s 1.4s ease-in-out infinite}
+.stage>.burst,.contact .burst{animation:pop .7s .8s cubic-bezier(.3,1.6,.5,1) both,spin 18s 1.5s linear infinite}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes spin{to{transform:rotate(350deg)}}
+@keyframes wob{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg) scale(1.05)}}
+.idcard.swing{animation:swing 2.2s cubic-bezier(.3,1.4,.5,1)}
+@keyframes swing{0%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}55%{transform:rotate(2deg)}75%{transform:rotate(-6deg)}100%{transform:rotate(-4deg)}}
+.title .star{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.6) rotate(45deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -197,7 +243,7 @@ ul{list-style:none}
       </div>
     </div>
 
-    <div class="sheet">
+    <div class="sheet rv">
       <div class="cols">
         <div>
           <div class="blk">
@@ -290,13 +336,63 @@ ul{list-style:none}
 <section class="work" id="work" aria-label="What I do">
   <div class="work-head grid-bg">
     <h2><span class="burst b1" aria-hidden="true"></span>MY <i>WORK</i><span class="burst b2" aria-hidden="true"></span></h2>
-    <p>Three things I do every day: build in 3D, make graphics move and cut footage into stories.</p>
+    <p>Selected campaigns, then the three things I do every day: build in 3D, make graphics move and cut footage into stories.</p>
   </div>
 
-  <article class="panel p1">
+  <article class="camp c-dip" id="dip">
     <span class="tab" aria-hidden="true">01</span>
+    <div class="camp-in">
+      <div class="camp-copy rv">
+        <p class="camp-k">Social media campaign · 9 posts</p>
+        <h3>DIP<small>Bag launch feed</small></h3>
+        <p>A launch grid for a blue shoulder bag, built around a pool-tile world: retro computer cursors, folder icons and a chrome logo for the reveal post.</p>
+      </div>
+      <ul class="feed">
+          <li class="rv" style="--d:0ms"><button type="button" class="tile" data-set="dip" data-i="0" aria-label="Open post 1: Take the plunge, model holding the blue bag"><img src="assets/work/dip-1.webp" alt="Take the plunge, model holding the blue bag" loading="lazy"></button></li>
+          <li class="rv" style="--d:80ms"><button type="button" class="tile" data-set="dip" data-i="1" aria-label="Open post 2: Copy, paste, dip: sunglasses close-up"><img src="assets/work/dip-2.webp" alt="Copy, paste, dip: sunglasses close-up" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="dip" data-i="2" aria-label="Open post 3: New arrival: the blue bag"><img src="assets/work/dip-3.webp" alt="New arrival: the blue bag" loading="lazy"></button></li>
+          <li class="rv" style="--d:80ms"><button type="button" class="tile" data-set="dip" data-i="3" aria-label="Open post 4: See it differently"><img src="assets/work/dip-4.webp" alt="See it differently" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="dip" data-i="4" aria-label="Open post 5: DIP launching, chrome logo"><img src="assets/work/dip-5.webp" alt="DIP launching, chrome logo" loading="lazy"></button></li>
+          <li class="rv" style="--d:240ms"><button type="button" class="tile" data-set="dip" data-i="5" aria-label="Open post 6: Handle with style"><img src="assets/work/dip-6.webp" alt="Handle with style" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="dip" data-i="6" aria-label="Open post 7: Download the drop, dip.exe window"><img src="assets/work/dip-7.webp" alt="Download the drop, dip.exe window" loading="lazy"></button></li>
+          <li class="rv" style="--d:240ms"><button type="button" class="tile" data-set="dip" data-i="7" aria-label="Open post 8: Sale up to 30%"><img src="assets/work/dip-8.webp" alt="Sale up to 30%" loading="lazy"></button></li>
+          <li class="rv" style="--d:320ms"><button type="button" class="tile" data-set="dip" data-i="8" aria-label="Open post 9: Come on in, shop now"><img src="assets/work/dip-9.webp" alt="Come on in, shop now" loading="lazy"></button></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="camp c-ring" id="ring">
+    <span class="tab" aria-hidden="true">02</span>
+    <div class="camp-in">
+      <div class="camp-copy rv">
+        <p class="camp-k">Social media campaign · 9 posts</p>
+        <h3>RING RING<small>Perfume launch feed</small></h3>
+        <p>A pink-and-red feed for a perfume launch, playing on a telephone call: teaser, new drop, product line-up and an order-now close.</p>
+      </div>
+      <ul class="feed">
+          <li class="rv" style="--d:0ms"><button type="button" class="tile" data-set="ring" data-i="0" aria-label="Open post 1: Your scent is calling"><img src="assets/work/ring-1.webp" alt="Your scent is calling" loading="lazy"></button></li>
+          <li class="rv" style="--d:80ms"><button type="button" class="tile" data-set="ring" data-i="1" aria-label="Open post 2: Coming soon"><img src="assets/work/ring-2.webp" alt="Coming soon" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="ring" data-i="2" aria-label="Open post 3: New drop"><img src="assets/work/ring-3.webp" alt="New drop" loading="lazy"></button></li>
+          <li class="rv" style="--d:80ms"><button type="button" class="tile" data-set="ring" data-i="3" aria-label="Open post 4: Not for everyone"><img src="assets/work/ring-4.webp" alt="Not for everyone" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="ring" data-i="4" aria-label="Open post 5: Pick your ring"><img src="assets/work/ring-5.webp" alt="Pick your ring" loading="lazy"></button></li>
+          <li class="rv" style="--d:240ms"><button type="button" class="tile" data-set="ring" data-i="5" aria-label="Open post 6: Wear your mood"><img src="assets/work/ring-6.webp" alt="Wear your mood" loading="lazy"></button></li>
+          <li class="rv" style="--d:160ms"><button type="button" class="tile" data-set="ring" data-i="6" aria-label="Open post 7: Love at first spritz"><img src="assets/work/ring-7.webp" alt="Love at first spritz" loading="lazy"></button></li>
+          <li class="rv" style="--d:240ms"><button type="button" class="tile" data-set="ring" data-i="7" aria-label="Open post 8: Ring ring ring, launching"><img src="assets/work/ring-8.webp" alt="Ring ring ring, launching" loading="lazy"></button></li>
+          <li class="rv" style="--d:320ms"><button type="button" class="tile" data-set="ring" data-i="8" aria-label="Open post 9: Answer the call, order now"><img src="assets/work/ring-9.webp" alt="Answer the call, order now" loading="lazy"></button></li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="drive rv">
+    <p>Videos, motion pieces, 3D and more designs are in the full portfolio folder.</p>
+    <a class="btn f big" href="https://drive.google.com/drive/folders/1ng4Sjr5iLkhlkwTaTcEdYr0yHBiVRpuV" target="_blank" rel="noopener">Open full portfolio on Google Drive</a>
+  </div>
+
+  <h2 class="sub rv">What I do</h2>
+
+  <article class="panel p1">
     <div class="panel-top"><span>3D and motion</span><span>Jaipur</span></div>
-    <div class="panel-grid">
+    <div class="panel-grid rv">
       <h3>3D <i>&amp;</i><br>Motion</h3>
       <div>
         <p>Modeling, animation and motion graphics: logo reveals, titles and explainer pieces that give a brand some movement.</p>
@@ -306,9 +402,8 @@ ul{list-style:none}
   </article>
 
   <article class="panel p2">
-    <span class="tab" aria-hidden="true">02</span>
     <div class="panel-top"><span>Video</span><span>Jaipur</span></div>
-    <div class="panel-grid">
+    <div class="panel-grid rv">
       <h3>Shoot <i>&amp;</i><br>Edit</h3>
       <div>
         <p>On-site shoots for real estate and brands, then the full edit: cuts, transitions, sound clean-up and colour, sized for reels and ads.</p>
@@ -318,9 +413,8 @@ ul{list-style:none}
   </article>
 
   <article class="panel p3">
-    <span class="tab" aria-hidden="true">03</span>
     <div class="panel-top"><span>Design</span><span>Jaipur</span></div>
-    <div class="panel-grid">
+    <div class="panel-grid rv">
       <h3>Social <i>&amp;</i><br>Print</h3>
       <div>
         <p>Social media creatives, promotions and event graphics built from the client's brief and delivered on time.</p>
@@ -333,18 +427,52 @@ ul{list-style:none}
 <footer class="contact" id="contact">
   <div class="burst" aria-hidden="true"><span>Say<br>hi!</span></div>
   <div class="contact-in">
-    <h2>Let's make something <i>move.</i></h2>
+    <h2 class="rv">Let's make something <i>move.</i></h2>
     <a class="mail" href="mailto:jayantimittal90@gmail.com">jayantimittal90@gmail.com</a>
     <div class="cta">
       <a class="btn f" href="mailto:jayantimittal90@gmail.com">Email me</a>
       <a class="btn a" href="https://wa.me/918302484170" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn o" href="tel:+918302484170">Call +91 83024 84170</a>
+      <a class="btn o" href="https://drive.google.com/drive/folders/1ng4Sjr5iLkhlkwTaTcEdYr0yHBiVRpuV" target="_blank" rel="noopener">Full portfolio (Drive)</a>
     </div>
     <div class="foot"><span>Jayanti Mittal · 3D Motion Graphic Designer and Video Editor</span><span>Jaipur, Rajasthan</span></div>
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Post viewer">
+  <img id="lbImg" alt="">
+  <p class="cap" id="lbCap"></p>
+  <button class="x" type="button" aria-label="Close">×</button>
+  <button class="pv" type="button" aria-label="Previous post">‹</button>
+  <button class="nx" type="button" aria-label="Next post">›</button>
+</div>
+
 <script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // scroll reveals
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});}
+  // ID card swing when it comes into view
+  var card=document.querySelector('.idcard');
+  if(card&&!reduce&&'IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){card.classList.add('swing');io2.disconnect();}},{threshold:.4});io2.observe(card);}
+  // lightbox
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),set=[],i=0,last=null;
+  function show(){var t=set[i];img.src=t.querySelector('img').src;img.alt=t.querySelector('img').alt;cap.textContent=(i+1)+' / '+set.length+' · '+t.querySelector('img').alt;}
+  function open(t){set=[].slice.call(document.querySelectorAll('.tile[data-set="'+t.dataset.set+'"]'));i=+t.dataset.i;last=t;show();lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus();}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
+  function step(n){i=(i+n+set.length)%set.length;show();}
+  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){open(t)})});
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.pv').addEventListener('click',function(){step(-1)});
+  lb.querySelector('.nx').addEventListener('click',function(){step(1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)step(dx<0?1:-1);x0=null;});
+})();
+
 (function(){
   var v=document.getElementById('intro'), r=document.getElementById('replay');
   if(!v) return;
