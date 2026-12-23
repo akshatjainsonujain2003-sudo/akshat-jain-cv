@@ -117,7 +117,7 @@ h2{font-size:clamp(2.1rem,7.2vw,4.75rem)}
 
 /* ---------- GetKeepsake ---------- */
 .keepsake{--bg:#1D13C8;--fg:#fff;--ac:#C9FB3C;--aci:#0B0752;background:var(--bg);color:var(--fg);overflow:hidden;padding-top:clamp(80px,10vw,130px);transition:background .7s var(--ease),color .5s}
-.keepsake[data-k=gifts]{--bg:#A30F35;--fg:#FFF0EE;--ac:#FFDC8A;--aci:#4A0418}
+.keepsake[data-k=gifts]{--bg:#4D0B1F;--fg:#FFF6F2;--ac:#FFDC8A;--aci:#4A0418}
 .ks-grid{display:grid;gap:44px}
 .seg{display:inline-flex;margin-top:28px;padding:5px;border-radius:99px;background:rgba(0,0,0,.25)}
 .seg button{min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;transition:background .3s,color .3s}
