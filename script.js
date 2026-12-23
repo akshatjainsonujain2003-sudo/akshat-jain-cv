@@ -1,220 +1,92 @@
 (function(){
-  const $ = (s, c=document) => c.querySelector(s);
-  const $$ = (s, c=document) => [...c.querySelectorAll(s)];
-  const body = document.body;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const desktop = matchMedia('(min-width:1000px) and (hover:hover)').matches;
-  const hasGsap = !!window.gsap && !!window.ScrollTrigger;
+  const smooth = reduce ? 'auto' : 'smooth';
 
-  /* ---------- Menu (works even without GSAP) ---------- */
-  const btn = $('.menu-btn'), menu = $('.menu');
-  let lenis = null;
-  const setMenu = open => {
-    body.classList.toggle('menu-open', open);
-    btn.setAttribute('aria-expanded', open);
-    menu.setAttribute('aria-hidden', !open);
-    if (lenis) open ? lenis.stop() : lenis.start();
+  /* ---------- Websites: swipe or tap, the section changes to the project's colours ---------- */
+  const work = $('#work'), rail = $('#rail'), picks = $$('.picker button');
+  let cur = 0;
+  const paint = i => {
+    if (i === cur) return;
+    cur = i; work.dataset.p = i;
+    picks.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    const row = picks[i].parentElement;
+    row.scrollTo({ left: picks[i].offsetLeft - row.offsetLeft - 20, behavior: smooth });
   };
-  const goTo = sel => {
-    const t = $(sel); if (!t) return;
-    if (lenis) lenis.scrollTo(t, { offset: sel === '#top' ? 0 : -10 });
-    else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  rail.addEventListener('scroll', () => paint(Math.round(rail.scrollLeft / rail.clientWidth)), { passive: true });
+  picks.forEach((b, i) => b.addEventListener('click', () => rail.scrollTo({ left: i * rail.clientWidth, behavior: smooth })));
+  rail.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); rail.scrollTo({ left: Math.max(0, cur + d) * rail.clientWidth, behavior: smooth }); }
+  });
+  addEventListener('resize', () => rail.scrollTo({ left: cur * rail.clientWidth, behavior: 'auto' }));
+
+  /* ---------- GetKeepsake: Business / Gifts ---------- */
+  const ks = $('#keepsake');
+  const setK = k => {
+    ks.dataset.k = k;
+    $$('.seg button', ks).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    $$('.ks-panel', ks).forEach(p => p.hidden = p.dataset.for !== k);
   };
-  btn.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-  $$('a', menu).forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); setMenu(false);
-    setTimeout(() => goTo(a.getAttribute('href')), 380);
-  }));
-  $$('.dock a, .job-link, .logo').forEach(a => a.addEventListener('click', e => {
-    const h = a.getAttribute('href'); if (h && h[0] === '#') { e.preventDefault(); goTo(h); }
-  }));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('.seg button', ks).forEach(b => b.addEventListener('click', () => setK(b.dataset.k)));
+  $$('.phone', ks).forEach(p => p.addEventListener('click', () => setK(p.dataset.for)));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => ks.classList.toggle('play', es[0].isIntersecting), { threshold: .15 }).observe(ks);
 
-
-  /* ---------- Live iframe previews (scaled, lazy) ---------- */
-  const vps = $$('.viewport');
-  const fit = vp => {
-    const w = +vp.dataset.w, hgt = +vp.dataset.h, f = $('iframe', vp);
-    vp.style.setProperty('--ar', w + '/' + hgt);
-    if (f) { f.style.width = w + 'px'; f.style.height = hgt + 'px'; }
-    vp.style.setProperty('--s', vp.clientWidth / w);
-    const p = $('.pan', vp);
-    if (p) { const d = Math.max(p.clientHeight - vp.clientHeight, 0); p.style.setProperty('--dist', d + 'px'); }
-  };
-  vps.forEach(fit);
-  $$('.pan').forEach(p => p.addEventListener('load', () => fit(p.closest('.viewport'))));
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => fit(e.target))); vps.forEach(v => ro.observe(v)); }
-  const loadFrame = f => { if (!f || !f.dataset.src || f.src) return; f.addEventListener('load', () => f.classList.add('ready'), { once: true }); f.src = f.dataset.src; };
-  const frameIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { loadFrame($('iframe', en.target)); frameIO.unobserve(en.target); } }), { rootMargin: '300px 600px' });
-  vps.forEach(v => frameIO.observe(v));
-  /* Keepsake: fanned preview cards + Business / Gifts tabs */
-  const fan = $('#fan');
-  if (fan) {
-    const cards = $$('.fcard', fan), n = cards.length, dots = $$('#fanDots i');
-    const meta = [
-      ['For Business', 'Mobile page', 'QR menu, loyalty card and WhatsApp orders for local businesses.', 'https://getkeepsake.in'],
-      ['For Business', 'Website', 'A shop page, menu and UPI behind a single QR — ready in minutes.', 'https://getkeepsake.in'],
-      ['Gifts', 'Mobile page', 'Personalised digital keepsakes: photos, a song and a letter.', 'https://getkeepsake.in/gifts'],
-      ['Gifts', 'Website', 'Opened from a QR card, shared by link — from ₹99.', 'https://getkeepsake.in/gifts']
-    ];
-    const prevO = new Array(n).fill(0); let act = 0, timer = null, touched = false;
-    const render = () => {
-      cards.forEach((c, i) => {
-        let o = ((i - act) % n + n) % n; if (o > n / 2) o -= n;
-        const a = Math.abs(o);
-        if (Math.abs(o - prevO[i]) > 2.5) { c.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => c.style.transition = '')); }
-        prevO[i] = o;
-        c.style.transform = 'translateX(' + (o * 32) + '%) scale(' + (1 - a * .1) + ') rotate(' + (o * 4) + 'deg)';
-        c.style.filter = 'brightness(' + (1 - a * .5) + ')';
-        c.style.zIndex = 10 - a * 2; c.style.opacity = a > 1.5 ? 0 : 1;
-        c.style.pointerEvents = a > 1.5 ? 'none' : 'auto';
-        c.classList.toggle('is-on', o === 0);
-      });
-      dots.forEach((d, i) => d.classList.toggle('on', i === act));
-      const m = meta[act];
-      $('#fanT').textContent = m[0]; $('#fanK').textContent = 'GetKeepsake · ' + m[1]; $('#fanS').textContent = m[2];
-      $$('.ks-tabs button').forEach((b, i) => b.classList.toggle('on', i === (act < 2 ? 0 : 1)));
-      const o = $('.ks-open'); if (o) o.href = m[3];
-    };
-    const go = d => { act = (act + d + n) % n; render(); };
-    const stop = () => { touched = true; clearInterval(timer); };
-    $('#fanPrev').addEventListener('click', () => { stop(); go(-1); });
-    $('#fanNext').addEventListener('click', () => { stop(); go(1); });
-    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== act) { stop(); act = i; render(); } }));
-    $$('.ks-tabs button').forEach((b, i) => b.addEventListener('click', () => { stop(); act = i * 2; render(); }));
-    let sx = null;
-    fan.addEventListener('pointerdown', e => { sx = e.clientX; });
-    fan.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { stop(); go(dx < 0 ? 1 : -1); } });
-    render();
-    if (!reduce && 'IntersectionObserver' in window) {
-      new IntersectionObserver(es => es.forEach(en => {
-        clearInterval(timer);
-        if (en.isIntersecting && !touched) timer = setInterval(() => go(1), 4200);
-      }), { threshold: .4 }).observe(fan);
-    }
-  }
-
-  /* Floating dock: highlight the current section */
-  const dockLinks = $$('.dock a'), secs = $$('[data-sec]');
-  const dmap = { top: 'top', experience: 'experience', value: 'experience', work: 'work', keepsake: 'keepsake', toolkit: 'keepsake', contact: 'contact' };
-  let ticking = false;
+  /* ---------- Current section in the nav and dock ---------- */
+  const secs = $$('[data-sec]'), links = $$('[data-d]'), nav = $('#nav'), dock = $('.dock');
+  let tick = false;
   const spy = () => {
-    ticking = false;
-    let cur = 'top';
-    secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * .5) cur = s.dataset.sec; });
-    dockLinks.forEach(a => a.classList.toggle('on', a.dataset.d === dmap[cur]));
-    const sec = secs.find(s => s.dataset.sec === cur); body.dataset.tone = (sec && sec.dataset.tone) || 'white';
+    tick = false;
+    let s = 'top';
+    secs.forEach(x => { if (x.getBoundingClientRect().top <= innerHeight * .45) s = x.dataset.sec; });
+    const inDock = s === 'strengths' ? 'keepsake' : s;
+    links.forEach(a => a.classList.toggle('on', a.dataset.d === (a.closest('.dock') ? inDock : s)));
+    nav.classList.toggle('stuck', scrollY > 40);
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();
 
-  const loader = $('.loader'), gs = $$('.loader .g'), barI = $('.loader-bar i');
-
-  /* ---------- No-GSAP / reduced-motion fallback ---------- */
-  if (!hasGsap || reduce) {
-    loader.remove(); body.classList.remove('loading');
-    $$('[data-count]').forEach(el => el.textContent = el.dataset.count);
-    return;
-  }
-
+  /* ---------- Loader, hero entrance, scroll motion ---------- */
+  const loader = $('.loader'), done = () => { document.body.classList.remove('loading'); loader.remove(); };
+  if (reduce || !window.gsap || !window.ScrollTrigger) { done(); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- Smooth scroll (desktop) ---------- */
-  if (window.Lenis && desktop) {
-    lenis = new Lenis({ duration: 1.15 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    lenis.stop();
+  gsap.set('.ln > span', { yPercent: 115 });
+  gsap.set('[data-in]', { autoAlpha: 0, y: 24 });
+  gsap.set('.mono', { autoAlpha: 0, scale: .86, rotate: -8 });
+  gsap.set('.reel img', { yPercent: 60, autoAlpha: 0 });
+
+  const intro = () => gsap.timeline()
+    .to(loader, { yPercent: -100, duration: .8, ease: 'power4.inOut' })
+    .add(done)
+    .to('.ln > span', { yPercent: 0, duration: 1, ease: 'power4.out', stagger: .08 }, '-=.3')
+    .to('.mono', { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.2, ease: 'power3.out' }, '<.1')
+    .to('[data-in]', { autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .08 }, '<.25')
+    .to('.reel img', { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'power3.out', stagger: .07 }, '<');
+
+  /* greet once per visit, then go straight to the page */
+  let seen = false; try { seen = sessionStorage.getItem('hi'); sessionStorage.setItem('hi', '1'); } catch (e) {}
+  if (seen) { loader.style.visibility = 'hidden'; intro().timeScale(1.4); }
+  else {
+    const gs = $$('.g'), t = gsap.timeline({ onComplete: intro });
+    t.to('.loader-bar i', { scaleX: 1, duration: 1.7, ease: 'none' }, 0);
+    gs.forEach((g, i) => {
+      t.fromTo(g, { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .28, ease: 'power3.out' }, i * .52);
+      if (i < gs.length - 1) t.to(g, { yPercent: -35, opacity: 0, duration: .18, ease: 'power2.in' }, i * .52 + .36);
+    });
+    t.to({}, { duration: .25 });
   }
 
-  /* ---------- Initial hidden states (JS-only so no-JS stays visible) ---------- */
-  gsap.set('.hero .ln > span', { yPercent: 115 });
-  gsap.set('.hero [data-in]', { autoAlpha: 0, y: 30 });
-  gsap.set('.hero-art img', { autoAlpha: 0, scale: .85, rotate: -8 });
+  /* the row of work slides sideways as you scroll */
+  const reel = $('.reel-in');
+  gsap.to(reel, { x: () => -Math.max(0, reel.scrollWidth - innerWidth), ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
 
-  const countUp = el => {
-    const end = +el.dataset.count, o = { v: 0 };
-    el.textContent = '0';
-    gsap.to(o, { v: end, duration: 1.2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) });
-  };
-
-  /* ---------- Loader → hero intro ---------- */
-  const intro = () => {
-    const tl = gsap.timeline();
-    tl.to(loader, { yPercent: -100, duration: .9, ease: 'power4.inOut' })
-      .add(() => { body.classList.remove('loading'); if (lenis) lenis.start(); }, '-=.5')
-      .to('.hero .ln > span', { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: .09 }, '-=.35')
-      .to('.hero-art img', { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.3, ease: 'power3.out' }, '<.1')
-      .to('.hero [data-in]', { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .08 }, '-=.7')
-      .add(() => loader.remove());
-  };
-  gsap.set(gs, { opacity: 0, yPercent: 40 });
-  const lt = gsap.timeline({ onComplete: intro });
-  lt.to(barI, { scaleX: 1, duration: 2.1, ease: 'none' }, 0);
-  gs.forEach((g, i) => {
-    const last = i === gs.length - 1, t = i * .65;
-    lt.to(g, { opacity: 1, yPercent: 0, duration: .3, ease: 'power3.out' }, t);
-    if (!last) lt.to(g, { opacity: 0, yPercent: -40, duration: .22, ease: 'power2.in' }, t + .45);
-  });
-  lt.to({}, { duration: .35 });
-
-  /* ---------- Scroll progress ---------- */
-  gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
-
-  /* ---------- Hero parallax ---------- */
-  gsap.to('.b1', { yPercent: 25, xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.giant-row.r1', { xPercent: 0 }, { xPercent: -50, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
-  gsap.fromTo('.giant-row.r2', { xPercent: -50 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: .6 } });
-  gsap.to('.hero-art img', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  /* ---------- Experience: sticky stack, previous cards recede ---------- */
+  /* experience cards recede as the next one covers them */
   const jobs = $$('.job');
-  jobs.forEach((j, i) => {
-    if (i === jobs.length - 1) return;
-    gsap.fromTo(j, { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.93)', ease: 'none',
-      scrollTrigger: { trigger: jobs[i + 1], start: 'top 85%', end: () => 'top ' + (96 + i * 18) + 'px', scrub: true } });
-  });
-
-  /* ---------- Websites rail: pinned horizontal scroll on desktop ---------- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width:1000px)', () => {
-    const wrap = $('.rail-wrap'), rail = $('.rail'), meter = $('.rail-meter i');
-    const dist = () => Math.max(rail.scrollWidth - (innerWidth - 2 * parseFloat(getComputedStyle(wrap).paddingLeft)), 0);
-    gsap.to(rail, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + (dist() + 200), pin: true, scrub: .5, invalidateOnRefresh: true,
-        onUpdate: s => meter.style.transform = 'scaleX(' + s.progress + ')' } });
-  });
-  /* mobile: meter follows native swipe */
-  mm.add('(max-width:999px)', () => {
-    const wrap = $('.rail-wrap'), meter = $('.rail-meter i');
-    const f = () => meter.style.transform = 'scaleX(' + wrap.scrollLeft / Math.max(wrap.scrollWidth - wrap.clientWidth, 1) + ')';
-    wrap.addEventListener('scroll', f, { passive: true });
-    return () => wrap.removeEventListener('scroll', f);
-  });
-
-  /* ---------- Keepsake floating devices ---------- */
-  $$('[data-float]').forEach(el => gsap.to(el, { y: +el.dataset.float, ease: 'none',
-    scrollTrigger: { trigger: '.keepsake', start: 'top bottom', end: 'bottom top', scrub: true } }));
-
-  gsap.fromTo('.contact', { backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 0%', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
-  /* ---------- Desktop: custom cursor + magnetic buttons ---------- */
-  if (desktop) {
-    document.documentElement.classList.add('has-cursor');
-    const cur = $('.cursor'), dot = $('span', cur);
-    const qx = gsap.quickTo(cur, 'x', { duration: .25, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: .25, ease: 'power3' });
-    addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); });
-    $$('[data-cursor]').forEach(el => {
-      el.addEventListener('pointerenter', () => { cur.classList.add('big'); dot.textContent = el.dataset.cursor; });
-      el.addEventListener('pointerleave', () => { cur.classList.remove('big'); dot.textContent = ''; });
-    });
-    $$('.magnetic').forEach(el => {
-      const mx = gsap.quickTo(el, 'x', { duration: .4, ease: 'power3' }), my = gsap.quickTo(el, 'y', { duration: .4, ease: 'power3' });
-      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
-      el.addEventListener('pointerleave', () => { mx(0); my(0); });
-    });
-  }
+  jobs.slice(0, -1).forEach((j, i) => gsap.to(j, { scale: .94, ease: 'none',
+    scrollTrigger: { trigger: jobs[i + 1], start: 'top 85%', end: 'top 15%', scrub: true } }));
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
